@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+@theme {
+  /* Unified pixel-terminal night sky palette matching V1. PRIZES.yml */
+  --color-sky-void: #0a0818;
+  --color-sky-deep: #0e0b20;
+  --color-sky-mid: #130e29;
+  --color-mountain-back: #1b1433;
+  --color-mountain-front: #110d24;
+
+  /* Exact 3-tier dashed card accents from V1. PRIZES.yml */
+  --color-tier-blue: #4da3ff;
+  --color-tier-cyan: #5ce1ff;
+  --color-tier-purple: #b57cff;
+  --color-tier-amber: #ffae42;
+
+  /* High-contrast terminal ink tokens (AMOLED & outdoor Android friendly) */
+  --color-ink: #f7f8ff;
+  --color-ink-muted: #c2c8e4;
+  --color-ink-subtle: #8b94c2;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-pixel: "Press Start 2P", "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-sky-void);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-sky-void);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Smooth GPU-friendly ambient animations */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes float-mascot {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes shooting-star {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0);
+    opacity: 0;
+  }
+  8% {
+    transform: translate3d(-40px, 21px, 0) rotate(-28deg) scaleX(1);
+    opacity: 0.92;
+  }
+  26% {
+    transform: translate3d(-250px, 132px, 0) rotate(-28deg) scaleX(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-250px, 132px, 0) rotate(-28deg) scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.mmc-shooting-star {
+  will-change: transform, opacity;
+  animation: shooting-star var(--shoot-duration, 11s) cubic-bezier(0.22, 1, 0.36, 1)
+    var(--shoot-delay, 0s) infinite;
+}
+
+.mmc-nebula {
+  will-change: transform;
+  animation: nebula-drift var(--nebula-duration, 22s) ease-in-out infinite;
+}
+
+/* Zero-blur radial glow orbs matching V1. PRIZES.yml palette (Android 60-120fps) */
+.mmc-orb-blue {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(77, 163, 255, 0.2) 0%,
+    rgba(92, 225, 255, 0.08) 46%,
+    transparent 100%
+  );
+}
+
+.mmc-orb-purple {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(181, 124, 255, 0.22) 0%,
+    rgba(116, 76, 224, 0.08) 46%,
+    transparent 100%
+  );
+}
+
+.mmc-orb-amber {
+  background: radial-gradient(
+    circle closest-side,
+    rgba(255, 174, 66, 0.18) 0%,
+    rgba(255, 122, 69, 0.07) 48%,
+    transparent 100%
+  );
+}
+
+.mmc-dot-grid {
+  background-image: radial-gradient(
+    rgba(181, 124, 255, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 40px 40px;
+}
+
+.mmc-star-twinkle {
+  animation: star-twinkle var(--twinkle-duration, 4s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+}
+
+.mmc-float {
+  will-change: transform;
+  animation: float-mascot 4.2s ease-in-out infinite;
+}
+
+.mmc-beacon-ring {
+  will-change: transform, opacity;
+  animation: beacon-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mmc-cursor-blink {
+  animation: cursor-blink 1.05s steps(1, end) infinite;
+}
+
+.mmc-scroll-bounce {
+  animation: scroll-bounce 1.8s ease-in-out infinite;
+}
+
+.mmc-pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mmc-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.mmc-dashed-spine-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(194, 200, 228, 0.38) 0px,
+    rgba(194, 200, 228, 0.38) 9px,
+    transparent 9px,
+    transparent 18px
+  );
+}
+
+.mmc-pixel-glow {
+  text-shadow:
+    0 0 18px rgba(92, 225, 255, 0.42),
+    0 0 38px rgba(181, 124, 255, 0.38),
+    0 4px 0 rgba(10, 8, 24, 0.96);
+}
+
+/* Android-optimized retro terminal card surface */
+.mmc-card-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(23, 18, 48, 0.94) 0%,
+    rgba(13, 10, 31, 0.96) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .mmc-card-glass {
+    background: linear-gradient(
+      155deg,
+      rgba(23, 18, 48, 0.86) 0%,
+      rgba(13, 10, 31, 0.92) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.mmc-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mmc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mmc-nebula {
+    animation-duration: 28s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mmc-star-twinkle,
+  .mmc-float,
+  .mmc-beacon-ring,
+  .mmc-cursor-blink,
+  .mmc-scroll-bounce,
+  .mmc-shooting-star,
+  .mmc-nebula {
+    animation: none !important;
+  }
+}
