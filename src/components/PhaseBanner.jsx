@@ -14,9 +14,9 @@ const PHASE_COPY = {
   },
   'day-1': {
     badge: 'STAGE_01',
-    yaml: 'tier: build_sprint',
+    yaml: 'date: 23_january',
     title: 'DAY 01',
-    subtitle: '# check-in, reveal & overnight build sprint',
+    subtitle: '# speaker session, inauguration, round 1 & round 2',
     border: 'border-[#b57cff]/80',
     badgeClass: 'border-[#b57cff]/65 bg-[#b57cff]/15 text-[#e2cbff]',
     glow: 'shadow-[0_0_32px_rgba(181,124,255,0.18)]',
@@ -24,9 +24,9 @@ const PHASE_COPY = {
   },
   'day-2': {
     badge: 'STAGE_02',
-    yaml: 'tier: finale_awards',
+    yaml: 'date: 24_january',
     title: 'DAY 02',
-    subtitle: '# final freeze, live demos & prize ceremony',
+    subtitle: '# final submission, code freeze, demos & closing',
     border: 'border-[#ffae42]/80',
     badgeClass: 'border-[#ffae42]/65 bg-[#ffae42]/15 text-[#ffd599]',
     glow: 'shadow-[0_0_32px_rgba(255,174,66,0.18)]',

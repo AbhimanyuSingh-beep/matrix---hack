@@ -177,13 +177,22 @@ export default function ScheduleHero({ stats }) {
           className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-[11px] sm:text-xs"
         >
           <span className="rounded-md border border-dashed border-[#4da3ff]/75 bg-[#4da3ff]/10 px-3 py-1.5 text-[#a8d4ff]">
-            <span className="font-bold text-[#f7f8ff]">{stats.preCount}</span> pre_event
+            <span className="font-bold text-[#f7f8ff]">
+              {String(stats.preCount).padStart(2, '0')}
+            </span>{' '}
+            pre_event
           </span>
           <span className="rounded-md border border-dashed border-[#b57cff]/75 bg-[#b57cff]/10 px-3 py-1.5 text-[#e2cbff]">
-            <span className="font-bold text-[#f7f8ff]">05</span> day_01
+            <span className="font-bold text-[#f7f8ff]">
+              {String(stats.day1Count).padStart(2, '0')}
+            </span>{' '}
+            23_jan
           </span>
           <span className="rounded-md border border-dashed border-[#ffae42]/75 bg-[#ffae42]/10 px-3 py-1.5 text-[#ffd599]">
-            <span className="font-bold text-[#f7f8ff]">05</span> day_02
+            <span className="font-bold text-[#f7f8ff]">
+              {String(stats.day2Count).padStart(2, '0')}
+            </span>{' '}
+            24_jan
           </span>
         </motion.div>
 

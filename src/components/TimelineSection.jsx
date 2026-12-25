@@ -55,10 +55,14 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
 
   const stats = useMemo(() => {
     const preCount = events.filter((e) => e.phase === 'pre-event').length;
+    const day1Count = events.filter((e) => e.phase === 'day-1').length;
+    const day2Count = events.filter((e) => e.phase === 'day-2').length;
     return {
       total: events.length,
       preCount,
-      hackCount: events.length - preCount,
+      day1Count,
+      day2Count,
+      hackCount: day1Count + day2Count,
     };
   }, [events]);
 

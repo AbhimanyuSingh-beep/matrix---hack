@@ -102,11 +102,9 @@ export default function GlowingTimeline({
             </span>{' '}
             echo &quot;track every milestone. ship on time.&quot;
           </p>
-          <p className="mt-2.5 max-w-[48ch] text-[11px] text-[#8b94c2]">
-            # items marked tbc are provisional &middot; edit{' '}
-            <code className="rounded bg-[#f7f8ff]/8 px-1.5 py-0.5 text-[#c2c8e4]">
-              src/data/schedule.js
-            </code>
+          <p className="mt-2.5 max-w-[54ch] text-[11px] text-[#8b94c2]">
+            # timings are tentative and may be adjusted depending on the number
+            of registered teams
           </p>
         </motion.div>
       </div>
