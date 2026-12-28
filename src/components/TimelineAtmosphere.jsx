@@ -1,5 +1,7 @@
 import { motion, useTransform } from 'motion/react';
 import twilightRoadBg from '../assets/twilight-road-bg.png';
+import { PixelRoadVan } from './BackgroundVehicles';
+import SafeBoundary from './SafeBoundary';
 
 /**
  * Starry night sky + pixel sparkles (cyan, purple, blue, amber) + zero-blur orbs
@@ -150,7 +152,12 @@ export default function TimelineAtmosphere({ scrollYProgress }) {
       {/* 8. Subtle scanlines */}
       <div className="mmc-scanlines hidden sm:block absolute inset-0 opacity-40" />
 
-      {/* 9. Stepped Pixel-Art Mountain Horizon (exact motif from V1. PRIZES.yml!) */}
+      {/* 9. Animated retro pixel camper-van cruising along the mountain ridge */}
+      <SafeBoundary>
+        <PixelRoadVan className="absolute inset-x-0 bottom-[66px] z-10 sm:bottom-[86px]" />
+      </SafeBoundary>
+
+      {/* 10. Stepped Pixel-Art Mountain Horizon (exact motif from V1. PRIZES.yml!) */}
       <div className="absolute inset-x-0 bottom-0 h-28 sm:h-36">
         <svg
           viewBox="0 0 1440 140"

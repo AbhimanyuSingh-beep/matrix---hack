@@ -1,6 +1,8 @@
 import { Fragment, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { PixelTimelineRocket } from './BackgroundVehicles';
 import PhaseBanner from './PhaseBanner';
+import SafeBoundary from './SafeBoundary';
 import TimelineAtmosphere from './TimelineAtmosphere';
 import TimelineMilestone from './TimelineMilestone';
 import { SPRING_BEAM } from './motionPresets';
@@ -42,25 +44,39 @@ export default function GlowingTimeline({
           className="mmc-dashed-spine-v pointer-events-none absolute bottom-32 left-[34px] top-10 w-[2px] -translate-x-1/2 sm:left-[50px] md:left-1/2"
         />
 
-        {/* Scroll-drawn neon beam flowing Blue -> Purple -> Amber matching stage tiers */}
+        {/* Scroll-drawn rocket exhaust beam flowing Blue -> Purple -> Amber matching stage tiers */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-32 left-[34px] top-10 w-[4px] -translate-x-1/2 sm:left-[50px] md:left-1/2"
+          className="pointer-events-none absolute bottom-32 left-[34px] top-10 z-[15] w-[6px] -translate-x-1/2 sm:left-[50px] md:left-1/2"
         >
+          {/* Soft plasma bloom halo (desktop/tablet) */}
           <motion.div
             style={{ scaleY: smoothProgress, transformOrigin: 'top' }}
-            className="hidden md:block h-full w-full origin-top will-change-transform rounded-full bg-gradient-to-b from-[#4da3ff] via-[#b57cff] to-[#ffae42] opacity-65 blur-[8px]"
+            className="hidden h-full w-full origin-top will-change-transform rounded-full bg-gradient-to-b from-[#4da3ff] via-[#b57cff] to-[#ffae42] opacity-70 blur-[8px] md:block"
           />
+          {/* Outer exhaust stream */}
           <motion.div
             style={{ scaleY: smoothProgress, transformOrigin: 'top' }}
-            className="absolute inset-0 h-full w-full origin-top will-change-transform rounded-full bg-gradient-to-b from-[#4da3ff] via-[#b57cff] to-[#ffae42] shadow-[0_0_16px_rgba(181,124,255,0.7)]"
+            className="absolute inset-0 h-full w-full origin-top will-change-transform rounded-full bg-gradient-to-b from-[#4da3ff]/90 via-[#b57cff] to-[#ffae42] shadow-[0_0_18px_rgba(181,124,255,0.75)]"
+          />
+          {/* Hot white-gold rocket core */}
+          <motion.div
+            style={{ scaleY: smoothProgress, transformOrigin: 'top' }}
+            className="absolute inset-y-0 left-1/2 h-full w-[2px] -translate-x-1/2 origin-top will-change-transform rounded-full bg-gradient-to-b from-[#5ce1ff]/75 via-[#f7f8ff]/90 to-[#fff4cc]"
           />
 
+          {/* Downward pixel rocket blazing along the scroll-drawn beam */}
           <motion.div
             style={{ top: beaconTop }}
-            className="absolute left-1/2 will-change-transform -translate-x-1/2 -translate-y-1/2"
+            className="absolute left-1/2 -translate-x-1/2 will-change-transform"
           >
-            <span className="block h-4 w-4 rounded-full bg-[#f7f8ff] shadow-[0_0_14px_4px_rgba(92,225,255,0.85),0_0_26px_8px_rgba(181,124,255,0.55)]" />
+            <SafeBoundary
+              fallback={
+                <span className="-mt-2 block h-4 w-4 rounded-full bg-[#f7f8ff] shadow-[0_0_14px_4px_rgba(92,225,255,0.85),0_0_26px_8px_rgba(181,124,255,0.55)]" />
+              }
+            >
+              <PixelTimelineRocket />
+            </SafeBoundary>
           </motion.div>
         </div>
 

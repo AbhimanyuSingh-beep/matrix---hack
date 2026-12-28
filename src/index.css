@@ -140,6 +140,166 @@
   }
 }
 
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shimmer-gold {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.mmc-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.mmc-marquee-wrap:hover .mmc-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes widget-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.mmc-widget-bob {
+  will-change: transform;
+  animation: widget-bob 3.6s ease-in-out infinite;
+}
+
+/* Pure-CSS pixel vehicle cruises (zero JS runtime risk, GPU translate3d only) */
+@keyframes highway-cruise {
+  0% {
+    transform: translate3d(-260px, 0, 0);
+  }
+  100% {
+    transform: translate3d(115vw, 0, 0);
+  }
+}
+
+@keyframes sky-fly {
+  0% {
+    transform: translate3d(-108%, 0, 0);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.96;
+  }
+  97% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(106vw, -4px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) skewY(0deg);
+  }
+  25% {
+    transform: translate3d(0, -1.5px, 0) skewY(0.7deg);
+  }
+  75% {
+    transform: translate3d(0, 1.5px, 0) skewY(-0.7deg);
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.24) scaleX(0.9);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.84) scaleX(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes exhaust-puff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-16px, -6px, 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.mmc-highway-cruise {
+  will-change: transform;
+  animation: highway-cruise 22s linear infinite;
+}
+
+.mmc-sky-fly {
+  width: max-content;
+  will-change: transform, opacity;
+  animation: sky-fly 26s linear -7.5s infinite both;
+}
+
+.mmc-flag-wave {
+  transform-origin: right center;
+  will-change: transform;
+  animation: flag-wave 2.4s ease-in-out infinite;
+}
+
+.mmc-flame-flicker {
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  animation: flame-flicker 0.22s steps(2, end) infinite;
+}
+
+.mmc-exhaust-puff {
+  animation: exhaust-puff 0.9s ease-out infinite;
+}
+
+@media (max-width: 640px) {
+  .mmc-highway-cruise {
+    animation-duration: 16s;
+  }
+}
+
+.mmc-gold-text {
+  background: linear-gradient(
+    90deg,
+    #fff4cc 0%,
+    #ffd154 25%,
+    #ffffff 50%,
+    #ffae42 75%,
+    #fff4cc 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-gold 6s linear infinite;
+}
+
 .mmc-shooting-star {
   will-change: transform, opacity;
   animation: shooting-star var(--shoot-duration, 11s) cubic-bezier(0.22, 1, 0.36, 1)
@@ -288,7 +448,24 @@
   .mmc-cursor-blink,
   .mmc-scroll-bounce,
   .mmc-shooting-star,
-  .mmc-nebula {
+  .mmc-nebula,
+  .mmc-marquee-track,
+  .mmc-gold-text,
+  .mmc-widget-bob,
+  .mmc-highway-cruise,
+  .mmc-sky-fly,
+  .mmc-flag-wave,
+  .mmc-flame-flicker,
+  .mmc-exhaust-puff {
     animation: none !important;
+  }
+
+  .mmc-highway-cruise {
+    transform: translate3d(8vw, 0, 0);
+  }
+
+  .mmc-sky-fly {
+    opacity: 0.96;
+    transform: translate3d(calc(50vw - 50%), 0, 0);
   }
 }

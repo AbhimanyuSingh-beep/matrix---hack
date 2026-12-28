@@ -8,6 +8,7 @@ import {
   useSpring,
 } from 'motion/react';
 import {
+  ArrowUpRight,
   CalendarPlus,
   Check,
   ChevronDown,
@@ -26,7 +27,7 @@ import {
  * Tier visual themes echoing the dashed blue / purple / amber cards in `V1. PRIZES.yml`.
  */
 const PHASE_STYLES = {
-  'pre-event': {
+  'day-1': {
     hex: '#4da3ff',
     glowRgb: '77, 163, 255',
     borderActive: 'border-[#4da3ff]',
@@ -38,19 +39,6 @@ const PHASE_STYLES = {
     watermarkActive: 'text-[#4da3ff]/[0.14]',
     shadowActive:
       'shadow-[0_16px_44px_rgba(10,8,24,0.82),0_0_26px_rgba(77,163,255,0.2)]',
-  },
-  'day-1': {
-    hex: '#b57cff',
-    glowRgb: '181, 124, 255',
-    borderActive: 'border-[#b57cff]',
-    borderIdle: 'border-[#b57cff]/55 hover:border-[#b57cff]/90',
-    badge: 'border-[#b57cff]/70 bg-[#b57cff]/15 text-[#e2cbff]',
-    dateText: 'text-[#c99cff]',
-    branchFrom: 'from-[#b57cff]',
-    spotlightRgba: 'rgba(181, 124, 255, 0.14)',
-    watermarkActive: 'text-[#b57cff]/[0.14]',
-    shadowActive:
-      'shadow-[0_16px_44px_rgba(10,8,24,0.82),0_0_26px_rgba(181,124,255,0.2)]',
   },
   'day-2': {
     hex: '#ffae42',
@@ -83,7 +71,7 @@ export default function TimelineMilestone({
   const [copied, setCopied] = useState(false);
 
   const isIlluminated = useInView(rowRef, VIEWPORT_ACTIVE);
-  const style = PHASE_STYLES[item.phase] ?? PHASE_STYLES['pre-event'];
+  const style = PHASE_STYLES[item.phase] ?? PHASE_STYLES['day-1'];
 
   const mouseX = useMotionValue(50);
   const mouseY = useMotionValue(50);
@@ -94,7 +82,7 @@ export default function TimelineMilestone({
 
   const spotlight = useMotionTemplate`radial-gradient(300px circle at ${mouseX}% ${mouseY}%, ${style.spotlightRgba}, transparent 68%)`;
 
-  const canExportIcs = Boolean(item.confirmed && item.icsStart && item.icsEnd);
+  const canExportIcs = Boolean(item.icsStart && item.icsEnd);
   const slotBadge = `SLOT_${String(index + 1).padStart(2, '0')}`;
   const stepNum = String(index + 1).padStart(2, '0');
   const yamlType = item.category.toLowerCase().replace(/[^a-z0-9]+/g, '_');
@@ -131,6 +119,11 @@ export default function TimelineMilestone({
   };
 
   const active = isIlluminated || isExpanded;
+  const isKeyMoment =
+    item.id === 'day1-speaker-session' ||
+    item.id === 'day1-round1-implementation' ||
+    item.id === 'day2-code-freeze' ||
+    item.id === 'day2-prize-closing';
 
   return (
     <motion.li
@@ -251,11 +244,18 @@ export default function TimelineMilestone({
           >
             {/* Split YAML meta row directly mirroring V1. PRIZES.yml */}
             <div className="flex flex-wrap items-center justify-between gap-2 pr-8 text-[10px]">
-              <span
-                className={`rounded-sm border px-2 py-0.5 font-bold tracking-[0.14em] ${style.badge}`}
-              >
-                {slotBadge}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span
+                  className={`rounded-sm border px-2 py-0.5 font-bold tracking-[0.14em] ${style.badge}`}
+                >
+                  {slotBadge}
+                </span>
+                {isKeyMoment && (
+                  <span className="rounded-sm border border-[#ffd154]/65 bg-[#ffd154]/14 px-2 py-0.5 font-bold tracking-[0.1em] text-[#ffe9a8]">
+                    ★ KEY
+                  </span>
+                )}
+              </div>
               <span className="text-[#8b94c2]">
                 type: <span className="text-[#c2c8e4]">{yamlType}</span>
               </span>
@@ -274,7 +274,7 @@ export default function TimelineMilestone({
               {item.dateLabel}
               {!item.confirmed && (
                 <span className="ml-2 rounded-sm border border-[#8b94c2]/35 bg-[#f7f8ff]/5 px-1.5 py-0.5 align-middle text-[9px] font-medium uppercase tracking-widest text-[#c2c8e4]">
-                  {item.source === 'figma' ? 'time_tbc' : 'tbc'}
+                  tentative
                 </span>
               )}
             </p>
@@ -383,14 +383,25 @@ export default function TimelineMilestone({
                       disabled={!canExportIcs}
                       title={
                         canExportIcs
-                          ? 'Download .ics invite'
-                          : 'Activates once final dates & times are confirmed'
+                          ? 'Download .ics invite (tentative timing)'
+                          : 'Calendar dates unavailable'
                       }
                       className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-dashed border-[#8b94c2]/40 bg-[#130e29]/70 px-3 py-1.5 text-[11px] font-medium text-[#c2c8e4] transition hover:border-[#ffae42]/70 hover:text-[#f7f8ff] active:scale-95 disabled:opacity-50"
                     >
                       <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{canExportIcs ? 'add_ics' : 'ics: locked'}</span>
                     </button>
+
+                    {item.id === 'day2-prize-closing' && (
+                      <a
+                        href="#prizes"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex min-h-[38px] items-center gap-1 rounded-md border border-dashed border-[#ffd154]/65 bg-[#ffd154]/14 px-3 py-1.5 text-[11px] font-semibold text-[#ffe9a8] transition hover:border-[#ffd154] hover:bg-[#ffd154]/24 active:scale-95"
+                      >
+                        <span>view_prizes</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>

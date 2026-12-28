@@ -36,8 +36,9 @@ export function downloadScheduleTxt(events) {
 
   const lines = [
     divider,
-    'MATRIX MULTIMEDIA CLUB (VIT BHOPAL) — SCHEDULE.txt',
-    'Note: Items marked (TBC) are provisional until confirmed.',
+    "THE MATRIX CLUB (VIT BHOPAL) — TATVA '27 SCHEDULE.txt",
+    '24-Hour Hackathon · 23–24 January 2027 · AB-2 Auditorium 1 & 2',
+    'Note: Timings are tentative and may adjust by team count.',
     divider,
     '',
   ];
@@ -46,12 +47,17 @@ export function downloadScheduleTxt(events) {
   for (const item of events) {
     if (item.phase !== currentPhase) {
       currentPhase = item.phase;
-      const heading = currentPhase.toUpperCase().replace('-', ' ');
+      const heading =
+        currentPhase === 'day-1'
+          ? 'DAY 1 — 23 JANUARY 2027'
+          : currentPhase === 'day-2'
+            ? 'DAY 2 — 24 JANUARY 2027'
+            : currentPhase.toUpperCase().replace('-', ' ');
       lines.push(`[ ${heading} ]`);
       lines.push(thinDivider);
     }
 
-    const status = item.confirmed ? 'CONFIRMED' : 'TBC';
+    const status = item.confirmed ? 'CONFIRMED' : 'TENTATIVE';
     lines.push(`${item.dateLabel}  |  ${item.title}  [${item.category} · ${status}]`);
     lines.push(`  Time   : ${item.time} (${item.duration})`);
     lines.push(`  Venue  : ${item.venue}`);
@@ -61,36 +67,39 @@ export function downloadScheduleTxt(events) {
   }
 
   lines.push(divider);
-  lines.push('Generated from $ cat SCHEDULE.txt — Matrix Multimedia Club');
+  lines.push("Generated from $ V1. SCHEDULE.yml — The Matrix Club · Tatva '27");
 
-  triggerDownload(lines.join('\n'), 'SCHEDULE.txt', 'text/plain;charset=utf-8');
+  triggerDownload(lines.join('\n'), 'TATVA27_SCHEDULE.txt', 'text/plain;charset=utf-8');
 }
 
 /**
- * Downloads a single calendar .ics invite when confirmed ISO timestamps are provided.
- * Returns `false` if the event still has TBC timestamps.
+ * Downloads a single calendar .ics invite for scheduled events (23–24 Jan 2027).
+ * Includes a tentative note when timestamps are still subject to adjustment.
  */
 export function downloadEventIcs(event) {
-  if (!event?.confirmed || !event?.icsStart || !event?.icsEnd) {
+  if (!event?.icsStart || !event?.icsEnd) {
     return false;
   }
 
   const start = formatIcsUtc(new Date(event.icsStart));
   const end = formatIcsUtc(new Date(event.icsEnd));
   const now = formatIcsUtc(new Date());
+  const note = event.confirmed
+    ? event.description
+    : `${event.description} (Tentative timing — may adjust depending on registered teams.)`;
 
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Matrix Multimedia Club//Schedule Timeline//EN',
+    "PRODID:-//The Matrix Club//Tatva 27 Schedule//EN",
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${event.id}@mmc-vitbhopal.local`,
+    `UID:${event.id}@matrixclub-vitbhopal.local`,
     `DTSTAMP:${now}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
-    `SUMMARY:${escapeIcsText(`${event.title} — Matrix Multimedia Club`)}`,
-    `DESCRIPTION:${escapeIcsText(event.description)}`,
+    `SUMMARY:${escapeIcsText(`${event.title} — Tatva '27 (The Matrix Club)`)}`,
+    `DESCRIPTION:${escapeIcsText(note)}`,
     `LOCATION:${escapeIcsText(event.venue)}`,
     'END:VEVENT',
     'END:VCALENDAR',

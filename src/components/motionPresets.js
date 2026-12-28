@@ -1,5 +1,5 @@
 /**
- * High-impact scroll-driven motion primitives for the Matrix Multimedia Club
+ * High-impact scroll-driven motion primitives for The Matrix Club (Tatva '27)
  * Schedule & Timeline page. All animations automatically honor
  * `<MotionConfig reducedMotion="user">`.
  */

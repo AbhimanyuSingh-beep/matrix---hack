@@ -1,8 +1,11 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import mmcMascot from '../assets/mmc-mascot.png';
 import pixelMoonClouds from '../assets/pixel-moon-clouds.png';
+import { PixelSkyShip } from './BackgroundVehicles';
+import LiveCountdown from './LiveCountdown';
+import SafeBoundary from './SafeBoundary';
 import { heroRevealVariants } from './motionPresets';
 
 const HERO_SPARKS = [
@@ -35,7 +38,7 @@ export default function ScheduleHero({ stats }) {
   return (
     <div
       ref={heroRef}
-      className="relative flex min-h-[min(70svh,640px)] items-center justify-center overflow-hidden bg-[#0e0b20] px-5 pt-12 pb-14 sm:px-8 sm:pt-14 sm:pb-16"
+      className="relative flex min-h-[min(66svh,600px)] items-center justify-center overflow-hidden bg-[#0e0b20] px-5 pt-20 pb-8 sm:px-8 sm:pt-[92px] sm:pb-10"
     >
       {/* Subtle color-graded pixel moon & clouds (`457:2487`) */}
       <motion.div
@@ -89,6 +92,11 @@ export default function ScheduleHero({ stats }) {
         />
       </div>
 
+      {/* Retro pixel rocket ship towing major sponsors flag cleanly above headline (tablet/desktop) */}
+      <SafeBoundary>
+        <PixelSkyShip className="absolute inset-x-0 top-[10px] z-[6] hidden sm:block" />
+      </SafeBoundary>
+
       {/* Square pixel sparkles matching V1. PRIZES.yml sparkle accents */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {HERO_SPARKS.map((s, i) => (
@@ -141,21 +149,22 @@ export default function ScheduleHero({ stats }) {
           />
         </motion.h1>
 
-        {/* YAML comment line echoing `# rewards_manifest: hackathon_v1` */}
+        {/* YAML comment line echoing `# rewards_manifest` */}
         <motion.p
           custom={0.07}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 text-xs tracking-wide text-[#8b94c2] sm:text-[13px]"
+          className="mt-4 max-w-[60ch] text-xs leading-relaxed tracking-wide text-[#8b94c2] sm:text-[13px]"
         >
-          # timeline_manifest: hackathon_v1 &middot; all times in IST (TBC)
+          # tatva_27 &middot; the matrix club &middot; 23–24 jan 2027 &middot;
+          ab-2 auditorium 1 &amp; 2
         </motion.p>
 
-        {/* Floating red-hooded pixel mascot (`457:2449` — matches firstprize.png mascot!) */}
+        {/* Floating red-hooded pixel mascot (`457:2449`) */}
         <motion.div
           style={{ y: mascotY, rotate: mascotRotate }}
-          className="mt-6 mb-1 will-change-transform"
+          className="mt-5 mb-1 will-change-transform"
         >
           <motion.img
             custom={0.12}
@@ -163,26 +172,38 @@ export default function ScheduleHero({ stats }) {
             initial="hidden"
             animate="visible"
             src={mmcMascot}
-            alt="Matrix Multimedia Club red-hooded pixel mascot"
-            className="mmc-pixel-art mmc-float h-24 w-auto select-none drop-shadow-[0_14px_24px_rgba(77,163,255,0.34)] sm:h-28"
+            alt="The Matrix Club red-hooded pixel mascot"
+            className="mmc-pixel-art mmc-float h-20 w-auto select-none drop-shadow-[0_14px_24px_rgba(77,163,255,0.34)] sm:h-24"
           />
         </motion.div>
 
-        {/* 3 dashed mini-manifest counters mirroring the blue / purple / amber tier colors */}
-        <motion.div
-          custom={0.18}
+        {/* Live countdown echoing Figma `Hurry Up!` urgency widget */}
+        <motion.div custom={0.15} variants={heroRevealVariants} initial="hidden" animate="visible">
+          <LiveCountdown />
+        </motion.div>
+
+        {/* Punchy student hook + quick jump to Prizes */}
+        <motion.p
+          custom={0.17}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-[11px] sm:text-xs"
+          className="mt-4 max-w-[54ch] text-xs leading-relaxed text-[#e6e9fa] sm:text-[13px]"
+        >
+          24 hours &middot; 200+ squads &middot;{' '}
+          <span className="font-bold text-[#ffd599]">₹10–12L+ in AI credits</span>,
+          internships, trophies, swags &amp; more.
+        </motion.p>
+
+        {/* 3 dashed mini-manifest counters + Prizes shortcut */}
+        <motion.div
+          custom={0.2}
+          variants={heroRevealVariants}
+          initial="hidden"
+          animate="visible"
+          className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[11px] sm:text-xs"
         >
           <span className="rounded-md border border-dashed border-[#4da3ff]/75 bg-[#4da3ff]/10 px-3 py-1.5 text-[#a8d4ff]">
-            <span className="font-bold text-[#f7f8ff]">
-              {String(stats.preCount).padStart(2, '0')}
-            </span>{' '}
-            pre_event
-          </span>
-          <span className="rounded-md border border-dashed border-[#b57cff]/75 bg-[#b57cff]/10 px-3 py-1.5 text-[#e2cbff]">
             <span className="font-bold text-[#f7f8ff]">
               {String(stats.day1Count).padStart(2, '0')}
             </span>{' '}
@@ -194,6 +215,13 @@ export default function ScheduleHero({ stats }) {
             </span>{' '}
             24_jan
           </span>
+          <a
+            href="#prizes"
+            className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#ffd154]/75 bg-[#ffd154]/14 px-3 py-1.5 font-semibold text-[#ffe9a8] transition hover:border-[#ffd154] hover:bg-[#ffd154]/24 active:scale-95"
+          >
+            <span>view_prizes</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </motion.div>
 
         {/* Scroll CTA */}
@@ -203,10 +231,10 @@ export default function ScheduleHero({ stats }) {
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="group mt-7 inline-flex flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#c2c8e4] transition hover:text-[#f7f8ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ce1ff]"
+          className="group mt-5 inline-flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#c2c8e4] transition hover:text-[#f7f8ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ce1ff]"
         >
           <span>scroll_down()</span>
-          <span className="mmc-scroll-bounce flex h-11 w-11 items-center justify-center rounded-full border border-dashed border-[#5ce1ff]/70 bg-[#5ce1ff]/10 text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.28)] transition group-hover:border-[#5ce1ff] group-hover:bg-[#5ce1ff]/20 active:scale-95">
+          <span className="mmc-scroll-bounce flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#5ce1ff]/70 bg-[#5ce1ff]/10 text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.28)] transition group-hover:border-[#5ce1ff] group-hover:bg-[#5ce1ff]/20 active:scale-95">
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </span>
         </motion.a>

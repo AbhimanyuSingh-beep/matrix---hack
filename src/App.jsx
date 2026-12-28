@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import footerCampScene from './assets/footer-camp-scene.png';
 import { EASE_OUT_EXPO, SPRING_TACTILE } from './components/motionPresets';
+import SafeBoundary from './components/SafeBoundary';
 import PrizesPage from './pages/PrizesPage';
 import SchedulePage from './pages/SchedulePage';
 
@@ -15,7 +16,7 @@ function getInitialPage() {
 }
 
 /**
- * Unified Matrix Multimedia Club preview app hosting both `SchedulePage`
+ * Unified The Matrix Club (Tatva '27) preview app hosting both `SchedulePage`
  * (`$ V1. SCHEDULE.yml`) and `PrizesPage` (`$ V1. PRIZES.yml`).
  */
 export default function App() {
@@ -60,10 +61,10 @@ export default function App() {
                   textShadow: '0 0 16px rgba(92, 225, 255, 0.45)',
                 }}
               >
-                MMC
+                MATRIX
               </span>
               <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#c2c8e4] sm:inline">
-                Matrix Multimedia Club
+                The Matrix Club
               </span>
             </button>
 
@@ -105,7 +106,7 @@ export default function App() {
             </nav>
 
             <span className="hidden rounded-sm border border-dashed border-[#b57cff]/65 bg-[#b57cff]/12 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e2cbff] sm:inline-flex">
-              VIT Bhopal
+              Tatva &apos;27
             </span>
           </div>
         </header>
@@ -127,7 +128,15 @@ export default function App() {
                 transition: { duration: 0.16, ease: EASE_OUT_EXPO },
               }}
             >
-              {page === 'prizes' ? <PrizesPage /> : <SchedulePage />}
+              {page === 'prizes' ? (
+                <SafeBoundary fallback={<div className="p-10 text-center text-sm text-[#c2c8e4]">Prizes view could not load — please refresh.</div>}>
+                  <PrizesPage />
+                </SafeBoundary>
+              ) : (
+                <SafeBoundary fallback={<div className="p-10 text-center text-sm text-[#c2c8e4]">Schedule view could not load — please refresh.</div>}>
+                  <SchedulePage />
+                </SafeBoundary>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -140,7 +149,7 @@ export default function App() {
           <div className="relative h-44 w-full overflow-hidden sm:h-64 lg:h-72">
             <img
               src={footerCampScene}
-              alt="Matrix Multimedia Club pixel mascot by a campfire next to a camper van under a full moon"
+              alt="The Matrix Club pixel mascot by a campfire next to a camper van under a full moon"
               decoding="async"
               className="mmc-pixel-art h-full w-full object-cover object-[50%_68%] opacity-88 contrast-[1.08] saturate-[1.1]"
             />
@@ -150,8 +159,8 @@ export default function App() {
             />
           </div>
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 bg-[#0a0818] px-5 py-5 text-[11px] text-[#8b94c2] sm:flex-row sm:px-8 lg:px-10">
-            <span>Matrix Multimedia Club &middot; VIT Bhopal</span>
-            <span>Schedule &amp; Prizes &middot; Hackathon v1</span>
+            <span>The Matrix Club &middot; VIT Bhopal University</span>
+            <span>Tatva &apos;27 &middot; 23–24 Jan 2027</span>
           </div>
         </footer>
       </div>

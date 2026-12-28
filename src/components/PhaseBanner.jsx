@@ -2,31 +2,21 @@ import { motion } from 'motion/react';
 import { VIEWPORT_MILESTONE, chapterBannerVariants } from './motionPresets';
 
 const PHASE_COPY = {
-  'pre-event': {
-    badge: 'STAGE_00',
-    yaml: 'tier: pre_event',
-    title: 'PRE-EVENT',
-    subtitle: '# workshops, screenings & warmups from Figma',
+  'day-1': {
+    badge: 'STAGE_01',
+    yaml: 'date: 23_jan_2027',
+    title: 'DAY 01',
+    subtitle: '# speaker session (anoushka arun), inauguration, round 1 & 2',
     border: 'border-[#4da3ff]/80',
     badgeClass: 'border-[#4da3ff]/65 bg-[#4da3ff]/15 text-[#9fd0ff]',
     glow: 'shadow-[0_0_32px_rgba(77,163,255,0.18)]',
     titleColor: 'text-[#a8d4ff]',
   },
-  'day-1': {
-    badge: 'STAGE_01',
-    yaml: 'date: 23_january',
-    title: 'DAY 01',
-    subtitle: '# speaker session, inauguration, round 1 & round 2',
-    border: 'border-[#b57cff]/80',
-    badgeClass: 'border-[#b57cff]/65 bg-[#b57cff]/15 text-[#e2cbff]',
-    glow: 'shadow-[0_0_32px_rgba(181,124,255,0.18)]',
-    titleColor: 'text-[#dfc4ff]',
-  },
   'day-2': {
     badge: 'STAGE_02',
-    yaml: 'date: 24_january',
+    yaml: 'date: 24_jan_2027',
     title: 'DAY 02',
-    subtitle: '# final submission, code freeze, demos & closing',
+    subtitle: '# final submission, code freeze, evaluation & closing',
     border: 'border-[#ffae42]/80',
     badgeClass: 'border-[#ffae42]/65 bg-[#ffae42]/15 text-[#ffd599]',
     glow: 'shadow-[0_0_32px_rgba(255,174,66,0.18)]',
@@ -35,11 +25,10 @@ const PHASE_COPY = {
 };
 
 /**
- * Dashed retro-terminal stage gate matching the tier cards in `V1. PRIZES.yml`
- * (blue for Pre-Event, purple for Day 1, amber for Day 2).
+ * Dashed retro-terminal stage gate matching the tier cards in `V1. PRIZES.yml`.
  */
 export default function PhaseBanner({ phase }) {
-  const meta = PHASE_COPY[phase] ?? PHASE_COPY['pre-event'];
+  const meta = PHASE_COPY[phase] ?? PHASE_COPY['day-1'];
 
   return (
     <motion.div

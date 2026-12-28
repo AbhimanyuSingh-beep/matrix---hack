@@ -4,13 +4,14 @@ import { ArrowUp, Download } from 'lucide-react';
 import { SCHEDULE_EVENTS, SCHEDULE_PHASES } from '../data/schedule';
 import { downloadScheduleTxt } from '../utils/calendar';
 import GlowingTimeline from './GlowingTimeline';
+import SafeBoundary from './SafeBoundary';
 import ScheduleHero from './ScheduleHero';
+import SponsorWidgetStrip from './SponsorWidgetStrip';
 import { SPRING_BEAM, SPRING_TACTILE } from './motionPresets';
 
 const PHASE_PILL_STYLE = {
   all: 'border-[#5ce1ff]/75 bg-[#5ce1ff]/16 shadow-[0_0_16px_rgba(92,225,255,0.22)]',
-  'pre-event': 'border-[#4da3ff]/75 bg-[#4da3ff]/16 shadow-[0_0_16px_rgba(77,163,255,0.22)]',
-  'day-1': 'border-[#b57cff]/75 bg-[#b57cff]/16 shadow-[0_0_16px_rgba(181,124,255,0.22)]',
+  'day-1': 'border-[#4da3ff]/75 bg-[#4da3ff]/16 shadow-[0_0_16px_rgba(77,163,255,0.22)]',
   'day-2': 'border-[#ffae42]/75 bg-[#ffae42]/16 shadow-[0_0_16px_rgba(255,174,66,0.22)]',
 };
 
@@ -54,15 +55,12 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
   }, [events, activePhase]);
 
   const stats = useMemo(() => {
-    const preCount = events.filter((e) => e.phase === 'pre-event').length;
     const day1Count = events.filter((e) => e.phase === 'day-1').length;
     const day2Count = events.filter((e) => e.phase === 'day-2').length;
     return {
       total: events.length,
-      preCount,
       day1Count,
       day2Count,
-      hackCount: day1Count + day2Count,
     };
   }, [events]);
 
@@ -145,6 +143,10 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
           className="h-[2px] w-full origin-left will-change-transform bg-gradient-to-r from-[#4da3ff] via-[#b57cff] to-[#ffae42] shadow-[0_0_10px_rgba(92,225,255,0.65)]"
         />
       </div>
+
+      <SafeBoundary>
+        <SponsorWidgetStrip />
+      </SafeBoundary>
 
       <GlowingTimeline
         events={filteredEvents}
