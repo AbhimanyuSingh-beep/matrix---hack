@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -7,14 +7,7 @@ import {
   useMotionValue,
   useSpring,
 } from 'motion/react';
-import {
-  ArrowUpRight,
-  CalendarPlus,
-  Check,
-  ChevronDown,
-  Link2,
-} from 'lucide-react';
-import { downloadEventIcs } from '../utils/calendar';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import FlourishDivider from './FlourishDivider';
 import {
   EASE_OUT_EXPO,
@@ -68,7 +61,6 @@ export default function TimelineMilestone({
   onToggle,
 }) {
   const rowRef = useRef(null);
-  const [copied, setCopied] = useState(false);
 
   const isIlluminated = useInView(rowRef, VIEWPORT_ACTIVE);
   const style = PHASE_STYLES[item.phase] ?? PHASE_STYLES['day-1'];
@@ -82,7 +74,6 @@ export default function TimelineMilestone({
 
   const spotlight = useMotionTemplate`radial-gradient(300px circle at ${mouseX}% ${mouseY}%, ${style.spotlightRgba}, transparent 68%)`;
 
-  const canExportIcs = Boolean(item.icsStart && item.icsEnd);
   const slotBadge = `SLOT_${String(index + 1).padStart(2, '0')}`;
   const stepNum = String(index + 1).padStart(2, '0');
   const yamlType = item.category.toLowerCase().replace(/[^a-z0-9]+/g, '_');
@@ -103,19 +94,6 @@ export default function TimelineMilestone({
     if (e.pointerType !== 'mouse') return;
     tiltX.set(0);
     tiltY.set(0);
-  };
-
-  const handleCopyLink = async (e) => {
-    e.stopPropagation();
-    const url = new URL(window.location.href);
-    url.hash = `event-${item.id}`;
-    try {
-      await navigator.clipboard.writeText(url.toString());
-    } catch {
-      window.history.replaceState(null, '', `#event-${item.id}`);
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
   };
 
   const active = isIlluminated || isExpanded;
@@ -298,7 +276,7 @@ export default function TimelineMilestone({
               </div>
 
               <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#c2c8e4] transition-colors group-hover:text-[#f7f8ff]">
-                <span>{isExpanded ? 'hide' : 'more'}</span>
+                <span>{isExpanded ? 'hide' : 'show'}</span>
                 <ChevronDown
                   aria-hidden="true"
                   className={`h-4 w-4 transition-transform duration-300 ${
@@ -357,44 +335,8 @@ export default function TimelineMilestone({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={handleCopyLink}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-dashed border-[#5ce1ff]/60 bg-[#5ce1ff]/10 px-3 py-1.5 text-[11px] font-medium text-[#f7f8ff] transition hover:border-[#5ce1ff] hover:bg-[#5ce1ff]/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5ce1ff]"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[#5ce1ff]" aria-hidden="true" />
-                          <span className="text-[#a8eeff]">copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Link2 className="h-3.5 w-3.5 text-[#5ce1ff]" aria-hidden="true" />
-                          <span>copy_link</span>
-                        </>
-                      )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadEventIcs(item);
-                      }}
-                      disabled={!canExportIcs}
-                      title={
-                        canExportIcs
-                          ? 'Download .ics invite (tentative timing)'
-                          : 'Calendar dates unavailable'
-                      }
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-dashed border-[#8b94c2]/40 bg-[#130e29]/70 px-3 py-1.5 text-[11px] font-medium text-[#c2c8e4] transition hover:border-[#ffae42]/70 hover:text-[#f7f8ff] active:scale-95 disabled:opacity-50"
-                    >
-                      <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{canExportIcs ? 'add_ics' : 'ics: locked'}</span>
-                    </button>
-
-                    {item.id === 'day2-results' && (
+                  {item.id === 'day2-results' && (
+                    <div className="pt-1">
                       <a
                         href="#prizes"
                         onClick={(e) => e.stopPropagation()}
@@ -403,8 +345,8 @@ export default function TimelineMilestone({
                         <span>view_prizes</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             )}

@@ -12,7 +12,7 @@ import { SPRING_BEAM } from './motionPresets';
  * Unified 23–24 Jan 2027 Schedule / Timeline section (`#schedule`).
  */
 export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
-  const [expandedId, setExpandedId] = useState(() => events[0]?.id ?? null);
+  const [expandedId, setExpandedId] = useState(null);
   const [showTop, setShowTop] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -42,7 +42,7 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
 
   return (
     <section id="schedule" aria-labelledby="schedule-heading" className="relative">
-      <ScheduleHero stats={{ totalCount: events.length }} />
+      <ScheduleHero />
 
       {/* Sticky unified timeline header HUD */}
       <div

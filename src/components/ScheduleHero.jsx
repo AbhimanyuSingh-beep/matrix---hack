@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Calendar } from 'lucide-react';
+import { Calendar, ExternalLink } from 'lucide-react';
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
 import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
@@ -13,6 +13,12 @@ import DoomMascot from './DoomMascot';
 import LiveCountdown from './LiveCountdown';
 import SafeBoundary from './SafeBoundary';
 import { heroRevealVariants } from './motionPresets';
+
+/**
+ * Paste the official Google Form registration URL here once ready.
+ * While empty, the hero reserves the exact slot with a "Coming Soon" button.
+ */
+const REGISTRATION_FORM_URL = '';
 
 const HERO_SPONSORS = [
   { id: 'soaiverse', name: 'SoAIverse' },
@@ -90,7 +96,7 @@ const HERO_SPARKS = [
  * Pixel-terminal hero echoing `V1. PRIZES.yml`:
  * `$ V1. SCHEDULE.yml` + `# timeline_manifest: ...` + mascot + starry night moon.
  */
-export default function ScheduleHero({ stats }) {
+export default function ScheduleHero() {
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -284,30 +290,64 @@ export default function ScheduleHero({ stats }) {
           <LiveCountdown />
         </motion.div>
 
-        {/* Highlighted event date ONCE — huge, unmistakable & high-contrast */}
-        <motion.a
-          href="#timeline-controls"
+        {/* Reserved Google Form Registration button slot directly ABOVE the date */}
+        <motion.div
           custom={0.16}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-dashed border-[#5ce1ff]/85 bg-[#5ce1ff]/14 px-4 py-1.5 text-sm font-extrabold tracking-[0.06em] text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.24)] transition hover:bg-[#5ce1ff]/22 active:scale-95 sm:px-5 sm:py-2 sm:text-base md:text-lg"
+          className="mt-4"
+        >
+          {REGISTRATION_FORM_URL ? (
+            <a
+              href={REGISTRATION_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-dashed border-[#4dff74] bg-[#4dff74]/18 px-6 py-2.5 text-sm font-extrabold uppercase tracking-[0.14em] text-[#e8ffec] shadow-[0_0_24px_rgba(77,255,116,0.28)] transition hover:bg-[#4dff74]/28 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4dff74] sm:px-7 sm:py-3 sm:text-[15px]"
+            >
+              <span>Register Now</span>
+              <ExternalLink className="h-4 w-4 shrink-0 text-[#7cff96]" aria-hidden="true" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-label="Registration link coming soon"
+              className="inline-flex flex-col items-center gap-0.5 rounded-xl border-2 border-dashed border-[#4dff74]/65 bg-[#4dff74]/10 px-6 py-2 text-[#d8ffe0] shadow-[0_0_20px_rgba(77,255,116,0.16)] sm:px-8 sm:py-2.5"
+            >
+              <span className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.16em] sm:text-[15px]">
+                <span>Register Now</span>
+                <ExternalLink className="h-4 w-4 shrink-0 text-[#4dff74]/85" aria-hidden="true" />
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.12em] text-[#9de6ae]">
+                Google Form link coming soon
+              </span>
+            </button>
+          )}
+        </motion.div>
+
+        {/* Highlighted event date ONCE — balanced size, crisp & clear */}
+        <motion.a
+          href="#timeline-controls"
+          custom={0.18}
+          variants={heroRevealVariants}
+          initial="hidden"
+          animate="visible"
+          className="mt-3.5 inline-flex items-center gap-2 rounded-lg border border-dashed border-[#5ce1ff]/85 bg-[#5ce1ff]/14 px-4 py-1.5 text-sm font-extrabold tracking-[0.06em] text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.24)] transition hover:bg-[#5ce1ff]/22 active:scale-95 sm:px-5 sm:py-2 sm:text-base md:text-lg"
         >
           <Calendar className="h-4 w-4 shrink-0 text-[#5ce1ff] sm:h-5 sm:w-5" aria-hidden="true" />
           <span>23–24 JAN 2027</span>
         </motion.a>
 
-        {/* Venue, scale & prize pool (no repeated date) */}
+        {/* Venue & prize pool (200+ registration target removed) */}
         <motion.p
-          custom={0.18}
+          custom={0.2}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
           className="mt-3.5 flex max-w-[66ch] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13px] leading-relaxed text-[#dce2f7] sm:text-[15px]"
         >
           <span className="font-bold text-[#f7f8ff]">AB-2 Auditorium 1 &amp; 2</span>
-          <span aria-hidden="true" className="text-[#8b94c2]">&middot;</span>
-          <span className="font-bold text-[#d8baff]">200+ squads</span>
           <span className="w-full" aria-hidden="true" />
           <span className="inline-block whitespace-nowrap rounded-sm border border-[#ffd154]/60 bg-[#ffd154]/14 px-2.5 py-0.5 font-extrabold text-[#ffe394] shadow-[0_0_16px_rgba(255,209,84,0.22)]">
             ₹10–12L+ in AI credits
@@ -316,47 +356,6 @@ export default function ScheduleHero({ stats }) {
             &middot; internships, trophies &amp; more.
           </span>
         </motion.p>
-
-        {/* Milestones shortcut (no duplicate date) + highlighted Prizes CTA */}
-        <motion.div
-          custom={0.2}
-          variants={heroRevealVariants}
-          initial="hidden"
-          animate="visible"
-          className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px]"
-        >
-          <a
-            href="#timeline-controls"
-            className="rounded-md border border-dashed border-[#4da3ff]/80 bg-[#4da3ff]/12 px-3.5 py-1.5 font-semibold text-[#b8dcff] transition hover:border-[#4da3ff] hover:bg-[#4da3ff]/20 active:scale-95"
-          >
-            <span className="font-extrabold text-[#f7f8ff]">
-              {String(stats.totalCount ?? 5).padStart(2, '0')}
-            </span>{' '}
-            milestones
-          </a>
-          <a
-            href="#prizes"
-            className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#ffd154] bg-[#ffd154]/18 px-3.5 py-1.5 font-extrabold text-[#fff0bd] shadow-[0_0_18px_rgba(255,209,84,0.22)] transition hover:bg-[#ffd154]/28 active:scale-95"
-          >
-            <span>view_prizes</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </motion.div>
-
-        {/* Scroll CTA */}
-        <motion.a
-          href="#timeline-track"
-          custom={0.24}
-          variants={heroRevealVariants}
-          initial="hidden"
-          animate="visible"
-          className="group mt-5 inline-flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#c2c8e4] transition hover:text-[#f7f8ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ce1ff]"
-        >
-          <span>scroll_down()</span>
-          <span className="mmc-scroll-bounce flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-[#5ce1ff]/70 bg-[#5ce1ff]/10 text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.28)] transition group-hover:border-[#5ce1ff] group-hover:bg-[#5ce1ff]/20 active:scale-95">
-            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </motion.a>
       </motion.div>
     </div>
   );
