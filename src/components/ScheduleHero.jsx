@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Calendar } from 'lucide-react';
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
 import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
@@ -284,16 +284,27 @@ export default function ScheduleHero({ stats }) {
           <LiveCountdown />
         </motion.div>
 
-        {/* Highlighted key event facts: date, venue, scale & prize pool */}
-        <motion.p
-          custom={0.17}
+        {/* Highlighted event date ONCE — huge, unmistakable & high-contrast */}
+        <motion.a
+          href="#timeline-controls"
+          custom={0.16}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 flex max-w-[66ch] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13px] leading-relaxed text-[#dce2f7] sm:text-[15px]"
+          className="mt-4 inline-flex items-center gap-3 rounded-xl border-2 border-dashed border-[#5ce1ff] bg-[#5ce1ff]/16 px-6 py-3 text-xl font-extrabold tracking-[0.07em] text-[#f7f8ff] shadow-[0_0_30px_rgba(92,225,255,0.34)] transition hover:bg-[#5ce1ff]/24 active:scale-95 sm:px-8 sm:py-3.5 sm:text-3xl md:text-[2.15rem]"
         >
-          <span className="font-extrabold text-[#5ce1ff]">23–24 Jan 2027</span>
-          <span aria-hidden="true" className="text-[#8b94c2]">&middot;</span>
+          <Calendar className="h-6 w-6 shrink-0 text-[#5ce1ff] sm:h-7 sm:w-7 md:h-8 md:w-8" aria-hidden="true" />
+          <span>23–24 JAN 2027</span>
+        </motion.a>
+
+        {/* Venue, scale & prize pool (no repeated date) */}
+        <motion.p
+          custom={0.18}
+          variants={heroRevealVariants}
+          initial="hidden"
+          animate="visible"
+          className="mt-3.5 flex max-w-[66ch] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13px] leading-relaxed text-[#dce2f7] sm:text-[15px]"
+        >
           <span className="font-bold text-[#f7f8ff]">AB-2 Auditorium 1 &amp; 2</span>
           <span aria-hidden="true" className="text-[#8b94c2]">&middot;</span>
           <span className="font-bold text-[#d8baff]">200+ squads</span>
@@ -306,7 +317,7 @@ export default function ScheduleHero({ stats }) {
           </span>
         </motion.p>
 
-        {/* Combined timeline pill + highlighted Prizes CTA */}
+        {/* Milestones shortcut (no duplicate date) + highlighted Prizes CTA */}
         <motion.div
           custom={0.2}
           variants={heroRevealVariants}
@@ -321,7 +332,7 @@ export default function ScheduleHero({ stats }) {
             <span className="font-extrabold text-[#f7f8ff]">
               {String(stats.totalCount ?? 5).padStart(2, '0')}
             </span>{' '}
-            23–24_jan
+            milestones
           </a>
           <a
             href="#prizes"

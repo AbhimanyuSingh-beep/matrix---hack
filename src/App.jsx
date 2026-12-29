@@ -181,7 +181,7 @@ export default function App() {
               />
               <span>The Matrix Club &middot; VIT Bhopal University</span>
             </span>
-            <span>Tatva &apos;27 &middot; 23–24 Jan 2027</span>
+            <span>Tatva &apos;27 &middot; 24-Hour Hackathon</span>
           </div>
         </footer>
       </div>

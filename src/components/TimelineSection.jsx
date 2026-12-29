@@ -54,11 +54,7 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
             <span className="text-[#5ce1ff]" aria-hidden="true">
               $
             </span>
-            <span>23–24 Jan 2027</span>
-            <span className="hidden text-[#8b94c2] sm:inline">&middot;</span>
-            <span className="hidden font-semibold text-[#c2c8e4] sm:inline">
-              Timeline
-            </span>
+            <span>Hackathon Timeline</span>
           </div>
 
           <span className="rounded-md border border-dashed border-[#5ce1ff]/60 bg-[#5ce1ff]/12 px-3 py-1 text-[11px] font-bold tracking-wider text-[#b8efff]">
