@@ -12,10 +12,10 @@ export const HEADLINE_REWARD = {
   headline: '₹10–12 LAKHS+',
   headlineSub: 'Worth of AI credits, internships, swags & exclusive rewards',
   image: firstPrizeImg,
-  alt: 'Pixel art gold trophy beside the red-hooded mascot',
+  alt: 'Pixel art gold first place trophy',
   stats: [
     { value: '₹10–12L+', label: 'AI Credits Pool' },
-    { value: '08', label: 'Partner Brands' },
+    { value: '07', label: 'Partner Brands' },
     { value: 'TOP 10+', label: 'Rewarded Teams' },
   ],
 };
@@ -51,7 +51,7 @@ export const PODIUM_SHOWCASE = [
     perks: 'SoAIverse internship for the winning team, gold trophy, medals, certificates, AI credits & exclusive goodies',
     extra: 'High-value InterviewBuddy credits, AWS swags, tees & book',
     image: firstPrizeImg,
-    alt: 'Pixel art gold first place trophy beside the red-hooded mascot',
+    alt: 'Pixel art gold first place trophy',
     accent: '#ffd154',
     border: 'border-[#ffd154] hover:border-[#ffe58f]',
     badgeClass: 'border-[#ffd154]/80 bg-[#ffd154]/18 text-[#ffe9a8]',
@@ -107,7 +107,7 @@ export const LOOT_SHOWCASE = [
     id: 'certificates',
     icon: 'award',
     title: 'Certificates',
-    detail: 'Official certificates via GeeksforGeeks, Praksha & The Matrix Club.',
+    detail: 'Official certificates via GeeksforGeeks & The Matrix Club.',
     accent: '#62d67c',
   },
   {
@@ -135,7 +135,7 @@ export const LOOT_SHOWCASE = [
     id: 'licenses',
     icon: 'key',
     title: 'Licenses & Vouchers',
-    detail: '1-year SSOJet business plan licenses + GFG & Praksha vouchers.',
+    detail: '1-year SSOJet business plan licenses + GeeksforGeeks vouchers.',
     accent: '#8ca0ff',
   },
   {
@@ -198,12 +198,6 @@ export const SPONSORS = [
     name: 'Unstop',
     perk: 'Goodies',
     accent: '#f1c035',
-  },
-  {
-    id: 'praksha',
-    name: 'Praksha',
-    perk: 'Certificates, vouchers & online speaker',
-    accent: '#ff6b6b',
   },
   {
     id: 'mojoauth',

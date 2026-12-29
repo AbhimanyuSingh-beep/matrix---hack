@@ -4,7 +4,7 @@ import SponsorLogo from './SponsorLogo';
 
 /**
  * Only the MAJOR sponsors/partners shown on the Schedule page strip
- * (all 8 remain showcased on `#prizes`).
+ * (all 7 remain showcased on `#prizes`).
  */
 const MAJOR_SPONSOR_IDS = [
   'soaiverse',
@@ -46,7 +46,7 @@ export default function SponsorWidgetStrip() {
           href="#prizes"
           className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#ffd599] transition hover:text-[#f7f8ff]"
         >
-          <span>All 8 partners &amp; rewards</span>
+          <span>All 7 partners &amp; rewards</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>

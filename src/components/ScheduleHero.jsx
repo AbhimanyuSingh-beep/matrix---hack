@@ -1,12 +1,81 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import mmcMascot from '../assets/mmc-mascot.png';
+import gfgLogo from '../assets/sponsors/gfg-official.svg';
+import hack2skillLogo from '../assets/sponsors/hack2skill.png';
+import osenLogo from '../assets/sponsors/osen-white.png';
+import soaiverseLogo from '../assets/sponsors/soaiverse.png';
+import unstopLogo from '../assets/sponsors/unstop-white.svg';
+import matrixLogo from '../assets/matrix-logo.png';
 import pixelMoonClouds from '../assets/pixel-moon-clouds.png';
 import { PixelSkyShip } from './BackgroundVehicles';
+import DoomMascot from './DoomMascot';
 import LiveCountdown from './LiveCountdown';
 import SafeBoundary from './SafeBoundary';
 import { heroRevealVariants } from './motionPresets';
+
+const HERO_SPONSORS = [
+  { id: 'soaiverse', name: 'SoAIverse' },
+  { id: 'osen', name: 'OSEN' },
+  { id: 'unstop', name: 'Unstop' },
+  { id: 'gfg', name: 'GeeksforGeeks' },
+  { id: 'hack2skill', name: 'Hack2Skill' },
+];
+
+function HeroSponsorMini({ id, name }) {
+  switch (id) {
+    case 'soaiverse':
+      return (
+        <span className="inline-flex shrink-0 items-center gap-1">
+          <img
+            src={soaiverseLogo}
+            alt={name}
+            className="h-3.5 w-3.5 rounded-[2px] border border-[#f7f8ff]/20 object-cover"
+          />
+          <span className="text-[10px] font-bold text-[#f7f8ff]">SoAIverse</span>
+        </span>
+      );
+    case 'osen':
+      return (
+        <img
+          src={osenLogo}
+          alt={name}
+          className="h-3.5 w-auto shrink-0 object-contain"
+        />
+      );
+    case 'unstop':
+      return (
+        <img
+          src={unstopLogo}
+          alt={name}
+          className="h-3.5 w-auto shrink-0 object-contain"
+        />
+      );
+    case 'gfg':
+      return (
+        <span className="inline-flex shrink-0 items-center gap-1">
+          <img
+            src={gfgLogo}
+            alt={name}
+            className="h-3 w-auto shrink-0 object-contain"
+          />
+          <span className="text-[10px] font-bold text-[#62d67c]">GFG</span>
+        </span>
+      );
+    case 'hack2skill':
+    default:
+      return (
+        <span className="inline-flex shrink-0 items-center gap-1">
+          <img
+            src={hack2skillLogo}
+            alt={name}
+            className="h-3 w-[32px] shrink-0 object-contain"
+          />
+          <span className="text-[10px] font-bold text-[#d4daf0]">Hack2Skill</span>
+        </span>
+      );
+  }
+}
 
 const HERO_SPARKS = [
   { x: '8%', y: '20%', color: '#5ce1ff', size: 6, delay: '0.2s', dur: '3.8s' },
@@ -128,53 +197,86 @@ export default function ScheduleHero({ stats }) {
         style={{ y: titleY, opacity: titleOpacity }}
         className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center will-change-transform"
       >
-        {/* Terminal YAML Heading directly mirroring `$ V1. PRIZES.yml` */}
+        {/* Classic pixel-terminal Hackathon Title Heading */}
         <motion.h1
           id="schedule-heading"
           custom={0}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mmc-pixel-glow flex flex-wrap items-center justify-center gap-x-2 text-[clamp(1.18rem,3.8vw,2.35rem)] leading-[1.35] tracking-wide text-[#f7f8ff]"
+          className="mmc-pixel-glow flex flex-wrap items-center justify-center gap-x-2.5 text-[clamp(1.7rem,5.2vw,3.2rem)] leading-[1.24] tracking-wide text-[#f7f8ff]"
           style={{ fontFamily: 'var(--font-pixel)' }}
         >
           <span className="text-[#5ce1ff]" aria-hidden="true">
             $
           </span>
-          <span>V1. SCHEDULE</span>
-          <span className="text-[#b57cff]">.yml</span>
+          <span>TATVA</span>
+          <span className="text-[#b57cff]">&apos;27</span>
           <span
             aria-hidden="true"
-            className="mmc-cursor-blink ml-1 inline-block h-[0.92em] w-[0.45em] translate-y-[1px] bg-[#5ce1ff]"
+            className="mmc-cursor-blink ml-0.5 inline-block h-[0.86em] w-[0.42em] translate-y-[1px] bg-[#5ce1ff]"
           />
         </motion.h1>
 
-        {/* YAML comment line echoing `# rewards_manifest` */}
+        {/* Official Matrix Club Logo + Name directly below Hackathon Name */}
         <motion.p
-          custom={0.07}
+          custom={0.05}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 max-w-[60ch] text-xs leading-relaxed tracking-wide text-[#8b94c2] sm:text-[13px]"
+          className="mt-2.5 inline-flex items-center justify-center gap-2 text-sm font-extrabold uppercase tracking-[0.2em] text-[#f7f8ff] sm:text-[15px]"
         >
-          # tatva_27 &middot; the matrix club &middot; 23–24 jan 2027 &middot;
-          ab-2 auditorium 1 &amp; 2
+          <img
+            src={matrixLogo}
+            alt="The Matrix Club logo"
+            className="h-5 w-auto shrink-0 object-contain drop-shadow-[0_0_8px_rgba(92,225,255,0.45)] sm:h-6"
+          />
+          <span>
+            The Matrix Club <span className="text-[#5ce1ff]">&middot;</span>{' '}
+            <span className="font-semibold text-[#c9d1ee]">VIT Bhopal</span>
+          </span>
         </motion.p>
 
-        {/* Floating red-hooded pixel mascot (`457:2449`) */}
+        {/* Major Sponsors row directly below Club Name */}
+        <motion.a
+          href="#prizes"
+          custom={0.09}
+          variants={heroRevealVariants}
+          initial="hidden"
+          animate="visible"
+          className="mt-2.5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 rounded-full border border-dashed border-[#5ce1ff]/45 bg-[#0e0b24]/75 px-3.5 py-1.5 transition hover:border-[#5ce1ff]/80 hover:bg-[#130f30]/90"
+        >
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#8b94c2]">
+            powered by
+          </span>
+          <span className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+            {HERO_SPONSORS.map((sponsor, idx) => (
+              <span key={sponsor.id} className="inline-flex items-center gap-2.5">
+                {idx > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-[1px] bg-[#8b94c2]/35"
+                  />
+                )}
+                <HeroSponsorMini id={sponsor.id} name={sponsor.name} />
+              </span>
+            ))}
+          </span>
+        </motion.a>
+
+        {/* Centered clean full-body chibi Doom mascot */}
         <motion.div
           style={{ y: mascotY, rotate: mascotRotate }}
-          className="mt-5 mb-1 will-change-transform"
+          className="mt-2.5 mb-0.5 sm:mt-3 will-change-transform"
         >
-          <motion.img
+          <motion.div
             custom={0.12}
             variants={heroRevealVariants}
             initial="hidden"
             animate="visible"
-            src={mmcMascot}
-            alt="The Matrix Club red-hooded pixel mascot"
-            className="mmc-pixel-art mmc-float h-20 w-auto select-none drop-shadow-[0_14px_24px_rgba(77,163,255,0.34)] sm:h-24"
-          />
+          >
+            <DoomMascot imgClassName="h-32 sm:h-40" />
+          </motion.div>
         </motion.div>
 
         {/* Live countdown echoing Figma `Hurry Up!` urgency widget */}
@@ -182,42 +284,48 @@ export default function ScheduleHero({ stats }) {
           <LiveCountdown />
         </motion.div>
 
-        {/* Punchy student hook + quick jump to Prizes */}
+        {/* Highlighted key event facts: date, venue, scale & prize pool */}
         <motion.p
           custom={0.17}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 max-w-[54ch] text-xs leading-relaxed text-[#e6e9fa] sm:text-[13px]"
+          className="mt-4 flex max-w-[66ch] flex-wrap items-center justify-center gap-x-2 gap-y-2 text-[13px] leading-relaxed text-[#dce2f7] sm:text-[15px]"
         >
-          24 hours &middot; 200+ squads &middot;{' '}
-          <span className="font-bold text-[#ffd599]">₹10–12L+ in AI credits</span>,
-          internships, trophies, swags &amp; more.
+          <span className="font-extrabold text-[#5ce1ff]">23–24 Jan 2027</span>
+          <span aria-hidden="true" className="text-[#8b94c2]">&middot;</span>
+          <span className="font-bold text-[#f7f8ff]">AB-2 Auditorium 1 &amp; 2</span>
+          <span aria-hidden="true" className="text-[#8b94c2]">&middot;</span>
+          <span className="font-bold text-[#d8baff]">200+ squads</span>
+          <span className="w-full" aria-hidden="true" />
+          <span className="inline-block whitespace-nowrap rounded-sm border border-[#ffd154]/60 bg-[#ffd154]/14 px-2.5 py-0.5 font-extrabold text-[#ffe394] shadow-[0_0_16px_rgba(255,209,84,0.22)]">
+            ₹10–12L+ in AI credits
+          </span>
+          <span className="font-semibold text-[#f7f8ff]">
+            &middot; internships, trophies &amp; more.
+          </span>
         </motion.p>
 
-        {/* 3 dashed mini-manifest counters + Prizes shortcut */}
+        {/* Combined timeline pill + highlighted Prizes CTA */}
         <motion.div
           custom={0.2}
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[11px] sm:text-xs"
+          className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-[13px]"
         >
-          <span className="rounded-md border border-dashed border-[#4da3ff]/75 bg-[#4da3ff]/10 px-3 py-1.5 text-[#a8d4ff]">
-            <span className="font-bold text-[#f7f8ff]">
-              {String(stats.day1Count).padStart(2, '0')}
+          <a
+            href="#timeline-controls"
+            className="rounded-md border border-dashed border-[#4da3ff]/80 bg-[#4da3ff]/12 px-3.5 py-1.5 font-semibold text-[#b8dcff] transition hover:border-[#4da3ff] hover:bg-[#4da3ff]/20 active:scale-95"
+          >
+            <span className="font-extrabold text-[#f7f8ff]">
+              {String(stats.totalCount ?? 5).padStart(2, '0')}
             </span>{' '}
-            23_jan
-          </span>
-          <span className="rounded-md border border-dashed border-[#ffae42]/75 bg-[#ffae42]/10 px-3 py-1.5 text-[#ffd599]">
-            <span className="font-bold text-[#f7f8ff]">
-              {String(stats.day2Count).padStart(2, '0')}
-            </span>{' '}
-            24_jan
-          </span>
+            23–24_jan
+          </a>
           <a
             href="#prizes"
-            className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#ffd154]/75 bg-[#ffd154]/14 px-3 py-1.5 font-semibold text-[#ffe9a8] transition hover:border-[#ffd154] hover:bg-[#ffd154]/24 active:scale-95"
+            className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#ffd154] bg-[#ffd154]/18 px-3.5 py-1.5 font-extrabold text-[#fff0bd] shadow-[0_0_18px_rgba(255,209,84,0.22)] transition hover:bg-[#ffd154]/28 active:scale-95"
           >
             <span>view_prizes</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

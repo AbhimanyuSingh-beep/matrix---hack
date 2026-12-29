@@ -1,25 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { ArrowUp, Download } from 'lucide-react';
-import { SCHEDULE_EVENTS, SCHEDULE_PHASES } from '../data/schedule';
-import { downloadScheduleTxt } from '../utils/calendar';
+import { ArrowUp } from 'lucide-react';
+import { SCHEDULE_EVENTS } from '../data/schedule';
 import GlowingTimeline from './GlowingTimeline';
 import SafeBoundary from './SafeBoundary';
 import ScheduleHero from './ScheduleHero';
 import SponsorWidgetStrip from './SponsorWidgetStrip';
-import { SPRING_BEAM, SPRING_TACTILE } from './motionPresets';
-
-const PHASE_PILL_STYLE = {
-  all: 'border-[#5ce1ff]/75 bg-[#5ce1ff]/16 shadow-[0_0_16px_rgba(92,225,255,0.22)]',
-  'day-1': 'border-[#4da3ff]/75 bg-[#4da3ff]/16 shadow-[0_0_16px_rgba(77,163,255,0.22)]',
-  'day-2': 'border-[#ffae42]/75 bg-[#ffae42]/16 shadow-[0_0_16px_rgba(255,174,66,0.22)]',
-};
+import { SPRING_BEAM } from './motionPresets';
 
 /**
- * Drop-in Schedule / Timeline section (`#schedule`) matching `V1. PRIZES.yml`.
+ * Unified 23–24 Jan 2027 Schedule / Timeline section (`#schedule`).
  */
 export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
-  const [activePhase, setActivePhase] = useState('all');
   const [expandedId, setExpandedId] = useState(() => events[0]?.id ?? null);
   const [showTop, setShowTop] = useState(false);
 
@@ -37,103 +29,41 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
     if (hash.startsWith('#event-')) {
       const targetId = hash.slice('#event-'.length);
       if (events.some((item) => item.id === targetId)) {
-        setActivePhase('all');
         setExpandedId(targetId);
         window.setTimeout(() => {
           document.getElementById(hash.slice(1))?.scrollIntoView({
             behavior: 'smooth',
             block: 'center',
           });
-        }, 250);
+        }, 120);
       }
     }
   }, [events]);
 
-  const filteredEvents = useMemo(() => {
-    if (activePhase === 'all') return events;
-    return events.filter((item) => item.phase === activePhase);
-  }, [events, activePhase]);
-
-  const stats = useMemo(() => {
-    const day1Count = events.filter((e) => e.phase === 'day-1').length;
-    const day2Count = events.filter((e) => e.phase === 'day-2').length;
-    return {
-      total: events.length,
-      day1Count,
-      day2Count,
-    };
-  }, [events]);
-
-  const handlePhaseSelect = (phaseId) => {
-    setActivePhase(phaseId);
-    const nextList =
-      phaseId === 'all'
-        ? events
-        : events.filter((item) => item.phase === phaseId);
-    if (nextList.length > 0 && !nextList.some((e) => e.id === expandedId)) {
-      setExpandedId(nextList[0].id);
-    }
-    const track = document.getElementById('timeline-controls');
-    if (track && window.scrollY > track.offsetTop + 120) {
-      track.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <section id="schedule" aria-labelledby="schedule-heading" className="relative">
-      <ScheduleHero stats={stats} />
+      <ScheduleHero stats={{ totalCount: events.length }} />
 
-      {/* Sticky stage filter HUD */}
+      {/* Sticky unified timeline header HUD */}
       <div
         id="timeline-controls"
         className="sticky top-16 z-30 border-b border-dashed border-[#8b94c2]/25 bg-[#0e0b20]/94 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-3.5 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
-          <div
-            role="group"
-            aria-label="Filter schedule by stage"
-            className="mmc-no-scrollbar flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto py-0.5"
-          >
-            {SCHEDULE_PHASES.map((phase) => {
-              const isSelected = activePhase === phase.id;
-              return (
-                <button
-                  key={phase.id}
-                  type="button"
-                  onClick={() => handlePhaseSelect(phase.id)}
-                  aria-pressed={isSelected}
-                  className={`relative min-h-[36px] shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[11px] font-semibold tracking-wider transition active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5ce1ff] sm:text-xs ${
-                    isSelected
-                      ? 'text-[#f7f8ff]'
-                      : 'text-[#c2c8e4] hover:text-[#f7f8ff]'
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="activeStagePill"
-                      transition={SPRING_TACTILE}
-                      aria-hidden="true"
-                      className={`absolute inset-0 rounded-md border border-dashed ${
-                        PHASE_PILL_STYLE[phase.id] ?? PHASE_PILL_STYLE.all
-                      }`}
-                    />
-                  )}
-                  <span className="relative z-10">{phase.label}</span>
-                </button>
-              );
-            })}
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+          <div className="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#f7f8ff] sm:text-[13px]">
+            <span className="text-[#5ce1ff]" aria-hidden="true">
+              $
+            </span>
+            <span>23–24 Jan 2027</span>
+            <span className="hidden text-[#8b94c2] sm:inline">&middot;</span>
+            <span className="hidden font-semibold text-[#c2c8e4] sm:inline">
+              Timeline
+            </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => downloadScheduleTxt(filteredEvents)}
-            aria-label="Download SCHEDULE.txt"
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-md border border-dashed border-[#5ce1ff]/55 bg-[#5ce1ff]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#f7f8ff] transition hover:border-[#5ce1ff] hover:bg-[#5ce1ff]/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5ce1ff] sm:px-3"
-          >
-            <Download className="h-3.5 w-3.5 text-[#5ce1ff]" aria-hidden="true" />
-            <span className="hidden sm:inline">SCHEDULE.txt</span>
-            <span className="sm:hidden">.txt</span>
-          </button>
+          <span className="rounded-md border border-dashed border-[#5ce1ff]/60 bg-[#5ce1ff]/12 px-3 py-1 text-[11px] font-bold tracking-wider text-[#b8efff]">
+            {String(events.length).padStart(2, '0')} MILESTONES
+          </span>
         </div>
 
         {/* Scroll progress bar matching Blue -> Purple -> Amber tier gradient */}
@@ -149,8 +79,8 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
       </SafeBoundary>
 
       <GlowingTimeline
-        events={filteredEvents}
-        showChapterBanners={activePhase === 'all'}
+        events={events}
+        showChapterBanners={false}
         expandedId={expandedId}
         onToggleExpand={setExpandedId}
       />

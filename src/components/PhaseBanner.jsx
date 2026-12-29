@@ -6,7 +6,7 @@ const PHASE_COPY = {
     badge: 'STAGE_01',
     yaml: 'date: 23_jan_2027',
     title: 'DAY 01',
-    subtitle: '# speaker session (anoushka arun), inauguration, round 1 & 2',
+    subtitle: '# 11 am speaker & theme release · 2 pm drill begins · 3 evaluations',
     border: 'border-[#4da3ff]/80',
     badgeClass: 'border-[#4da3ff]/65 bg-[#4da3ff]/15 text-[#9fd0ff]',
     glow: 'shadow-[0_0_32px_rgba(77,163,255,0.18)]',
@@ -16,7 +16,7 @@ const PHASE_COPY = {
     badge: 'STAGE_02',
     yaml: 'date: 24_jan_2027',
     title: 'DAY 02',
-    subtitle: '# final submission, code freeze, evaluation & closing',
+    subtitle: '# 2:00 pm submission · 3:00 pm results',
     border: 'border-[#ffae42]/80',
     badgeClass: 'border-[#ffae42]/65 bg-[#ffae42]/15 text-[#ffd599]',
     glow: 'shadow-[0_0_32px_rgba(255,174,66,0.18)]',
@@ -48,16 +48,16 @@ export default function PhaseBanner({ phase }) {
           >
             {meta.badge}
           </span>
-          <span className="text-[#8b94c2]">{meta.yaml}</span>
+          <span className="text-xs font-bold text-[#e6e9fa]">{meta.yaml}</span>
         </div>
 
         <h3
-          className={`mt-3 text-base tracking-wide sm:text-lg ${meta.titleColor}`}
+          className={`mt-3 text-lg tracking-wide sm:text-xl ${meta.titleColor}`}
           style={{ fontFamily: 'var(--font-pixel)' }}
         >
           {meta.title}
         </h3>
-        <p className="mt-2 text-xs text-[#c2c8e4]">{meta.subtitle}</p>
+        <p className="mt-2 text-[13px] font-medium text-[#d6dcf5]">{meta.subtitle}</p>
       </div>
     </motion.div>
   );

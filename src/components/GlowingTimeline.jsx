@@ -1,5 +1,7 @@
 import { Fragment, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import doomPrizes from '../assets/doom-prizes.png';
 import { PixelTimelineRocket } from './BackgroundVehicles';
 import PhaseBanner from './PhaseBanner';
 import SafeBoundary from './SafeBoundary';
@@ -104,24 +106,49 @@ export default function GlowingTimeline({
           })}
         </ol>
 
-        {/* Subtle terminal echo note matching V1. PRIZES.yml footer */}
+        {/* Closing stage featuring vintage Doom (from Prizes) + terminal echo & Prizes CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
+          viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.5 }}
-          className="relative z-20 mx-auto mt-16 flex flex-col items-start pl-12 md:mt-20 md:items-center md:pl-0 md:text-center"
+          className="relative z-20 mx-auto mt-16 flex max-w-xl flex-col items-center justify-center gap-4 pl-10 text-center md:mt-20 md:flex-row md:gap-6 md:pl-0 md:text-left"
         >
-          <p className="text-xs text-[#c2c8e4] sm:text-sm">
-            <span className="font-bold text-[#5ce1ff]" aria-hidden="true">
-              $
-            </span>{' '}
-            echo &quot;track every milestone. ship on time.&quot;
-          </p>
-          <p className="mt-2.5 max-w-[54ch] text-[11px] text-[#8b94c2]">
-            # timings are tentative and may be adjusted depending on the number
-            of registered teams
-          </p>
+          <div className="relative inline-flex shrink-0 select-none items-end justify-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-[142%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle closest-side, rgba(45, 224, 83, 0.22) 0%, rgba(255, 206, 85, 0.14) 50%, transparent 100%)',
+              }}
+            />
+            <img
+              src={doomPrizes}
+              alt="Vintage cartoon Doom mascot ready for Tatva '27 prizes"
+              className="mmc-float relative z-10 h-32 w-auto object-contain drop-shadow-[0_14px_24px_rgba(255,206,85,0.28)] sm:h-40"
+            />
+          </div>
+
+          <div className="flex flex-col items-center rounded-xl border border-dashed border-[#8b94c2]/30 bg-[#0d0a20]/78 px-5 py-4 shadow-[0_10px_28px_rgba(10,8,24,0.65)] md:items-start">
+            <p className="text-xs font-semibold text-[#f0f3ff] sm:text-sm">
+              <span className="font-bold text-[#5ce1ff]" aria-hidden="true">
+                $
+              </span>{' '}
+              echo &quot;track every milestone. ship on time.&quot;
+            </p>
+            <p className="mt-2 max-w-[44ch] text-[11px] leading-relaxed text-[#c2c8e4]">
+              # timings are tentative and may be adjusted depending on the
+              number of registered teams
+            </p>
+            <a
+              href="#prizes"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-dashed border-[#ffd154] bg-[#ffd154]/18 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#fff0bd] shadow-[0_0_20px_rgba(255,209,84,0.24)] transition hover:bg-[#ffd154]/28 active:scale-95"
+            >
+              <span>View Prizes &amp; Rewards</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </motion.div>
       </div>
     </div>

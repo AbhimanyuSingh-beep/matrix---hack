@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const EVENT_START_MS = new Date('2027-01-23T10:00:00+05:30').getTime();
-const EVENT_END_MS = new Date('2027-01-24T14:30:00+05:30').getTime();
+const EVENT_START_MS = new Date('2027-01-23T11:00:00+05:30').getTime();
+const EVENT_END_MS = new Date('2027-01-24T16:00:00+05:30').getTime();
 
 function getTimeLeft() {
   const now = Date.now();
@@ -55,20 +55,20 @@ export default function LiveCountdown() {
 
   return (
     <div className="mt-4 flex flex-col items-center gap-2" aria-label="Countdown to Tatva '27">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#ffae42]">
+      <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#ffbe5c]">
         ★ Hurry Up &middot; Starts In
       </span>
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2.5">
         {units.map((u, idx) => (
-          <div key={u.label} className="flex items-center gap-1.5 sm:gap-2">
+          <div key={u.label} className="flex items-center gap-1.5 sm:gap-2.5">
             <div
-              style={{ borderColor: `${u.color}88` }}
-              className="mmc-card-glass flex min-w-[50px] items-baseline justify-center gap-0.5 rounded-lg border border-dashed px-2 py-1.5 tabular-nums sm:min-w-[60px] sm:px-2.5 sm:py-2"
+              style={{ borderColor: `${u.color}aa` }}
+              className="mmc-card-glass flex min-w-[56px] items-baseline justify-center gap-0.5 rounded-lg border-2 border-dashed px-2.5 py-2 tabular-nums sm:min-w-[68px] sm:px-3 sm:py-2"
             >
-              <span className="text-base font-extrabold text-[#f7f8ff] sm:text-xl">
+              <span className="text-xl font-extrabold text-[#f7f8ff] sm:text-2xl">
                 {String(u.value).padStart(2, '0')}
               </span>
-              <span className="text-[10px] font-bold" style={{ color: u.color }}>
+              <span className="text-[11px] font-extrabold" style={{ color: u.color }}>
                 {u.label}
               </span>
             </div>

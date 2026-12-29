@@ -3,7 +3,6 @@ import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import interviewBuddyLogo from '../assets/sponsors/interviewbuddy.svg';
 import mojoAuthLogo from '../assets/sponsors/mojoauth.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
-import prakshaLogo from '../assets/sponsors/praksha.png';
 import soaiverseLogo from '../assets/sponsors/soaiverse.png';
 import unstopLogo from '../assets/sponsors/unstop-white.svg';
 
@@ -74,20 +73,6 @@ export default function SponsorLogo({ id, name }) {
             alt={`${name} official logo`}
             className="h-9 w-auto shrink-0 object-contain"
           />
-        </div>
-      );
-
-    case 'praksha':
-      return (
-        <div className="flex h-12 shrink-0 items-center gap-3">
-          <img
-            src={prakshaLogo}
-            alt={`${name} official logo`}
-            className="h-10 w-10 shrink-0 rounded-lg object-cover"
-          />
-          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-[#f7f8ff]">
-            Praksha
-          </span>
         </div>
       );
 

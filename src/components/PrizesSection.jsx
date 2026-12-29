@@ -17,6 +17,8 @@ import {
   PODIUM_SHOWCASE,
   SPONSORS,
 } from '../data/prizes';
+import doomPrizes from '../assets/doom-prizes.png';
+import ruinsSunsetBg from '../assets/ruins-sunset-bg.jpg';
 import SponsorLogo from './SponsorLogo';
 import { EASE_OUT_EXPO, VIEWPORT_MILESTONE } from './motionPresets';
 
@@ -72,11 +74,11 @@ const showcaseReveal = {
 /**
  * Showstopper "jo dikhega wo bikega" Prizes Showcase (`$ V1. PRIZES.yml`):
  * 1. Hero trophy pedestal + shimmering ₹10–12 LAKHS+ value bomb + proof counters
- * 2. Infinite marquee strip of all 8 real official sponsor logos
+ * 2. Infinite marquee strip of all 7 real official sponsor logos
  * 3. Elevated 3-tier Champion / Runner-Up / 2nd Runner-Up podium
  * 4. Visual 3×3 Loot Box bento showcasing every reward category
  * 5. Top 10 & All Participants banner callouts
- * 6. Full 4×2 Official Sponsors & Partners grid
+ * 6. Full Official Sponsors & Partners grid (7 partners)
  */
 export default function PrizesSection() {
   return (
@@ -189,7 +191,7 @@ export default function PrizesSection() {
           initial={{ opacity: 0, scale: 0.92, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.55, ease: EASE_OUT_EXPO, delay: 0.1 }}
-          className="relative mx-auto mt-6 flex max-w-md flex-col items-center"
+          className="relative mx-auto mt-6 flex max-w-xl flex-col items-center"
         >
           <div
             aria-hidden="true"
@@ -199,17 +201,32 @@ export default function PrizesSection() {
                 'radial-gradient(circle closest-side, rgba(255, 209, 84, 0.34) 0%, rgba(181, 124, 255, 0.14) 52%, transparent 100%)',
             }}
           />
-          <img
-            src={HEADLINE_REWARD.image}
-            alt={HEADLINE_REWARD.alt}
-            width={HEADLINE_REWARD.width}
-            height={HEADLINE_REWARD.height}
-            className="mmc-pixel-art mmc-float relative z-10 h-auto w-full max-w-[270px] select-none object-contain drop-shadow-[0_18px_32px_rgba(255,209,84,0.32)] sm:max-w-[330px]"
-          />
+          <div className="relative z-10 flex items-end justify-center gap-1 sm:gap-4">
+            <div className="relative inline-flex select-none items-end justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-[142%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle closest-side, rgba(45, 224, 83, 0.22) 0%, rgba(255, 206, 85, 0.14) 48%, transparent 100%)',
+                }}
+              />
+              <img
+                src={doomPrizes}
+                alt="Vintage cartoon Doom mascot beside the gold first place trophy"
+                className="mmc-float relative z-10 h-32 w-auto object-contain drop-shadow-[0_14px_24px_rgba(255,206,85,0.28)] sm:h-44"
+              />
+            </div>
+            <img
+              src={HEADLINE_REWARD.image}
+              alt={HEADLINE_REWARD.alt}
+              className="mmc-pixel-art mmc-float h-auto w-[165px] select-none object-contain drop-shadow-[0_18px_32px_rgba(255,209,84,0.34)] sm:w-[225px]"
+            />
+          </div>
           {/* Illuminated stage floor plate */}
           <div
             aria-hidden="true"
-            className="-mt-1 h-[3px] w-56 rounded-full bg-gradient-to-r from-transparent via-[#ffd154] to-transparent shadow-[0_0_22px_rgba(255,209,84,0.8)] sm:w-72"
+            className="-mt-1 h-[3px] w-64 rounded-full bg-gradient-to-r from-transparent via-[#ffd154] to-transparent shadow-[0_0_22px_rgba(255,209,84,0.8)] sm:w-96"
           />
         </motion.div>
 
@@ -226,7 +243,7 @@ export default function PrizesSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_OUT_EXPO, delay: 0.22 }}
-          className="mx-auto mt-3 max-w-[54ch] text-sm font-medium leading-relaxed text-[#e6e9fa] sm:text-base"
+          className="mx-auto mt-3 max-w-[54ch] text-[15px] font-semibold leading-relaxed text-[#f0f3ff] sm:text-lg"
         >
           {HEADLINE_REWARD.headlineSub}
         </motion.p>
@@ -238,15 +255,21 @@ export default function PrizesSection() {
           transition={{ duration: 0.45, ease: EASE_OUT_EXPO, delay: 0.28 }}
           className="mx-auto mt-8 grid max-w-2xl grid-cols-3 gap-2.5 sm:gap-4"
         >
-          {HEADLINE_REWARD.stats.map((stat) => (
+          {HEADLINE_REWARD.stats.map((stat, idx) => (
             <div
               key={stat.label}
-              className="mmc-card-glass rounded-xl border border-dashed border-[#ffd154]/45 px-2.5 py-3.5 sm:px-5 sm:py-4"
+              className={`mmc-card-glass rounded-xl border-2 border-dashed px-2.5 py-3.5 sm:px-5 sm:py-4 ${
+                idx === 0 ? 'border-[#ffd154]/80 bg-[#ffd154]/8' : 'border-[#ffd154]/45'
+              }`}
             >
-              <span className="block text-base font-extrabold text-[#f7f8ff] sm:text-2xl">
+              <span
+                className={`block text-lg font-extrabold sm:text-3xl ${
+                  idx === 0 ? 'text-[#ffe394]' : 'text-[#f7f8ff]'
+                }`}
+              >
                 {stat.value}
               </span>
-              <span className="mt-1 block text-[10px] uppercase tracking-wider text-[#c2c8e4] sm:text-[11px]">
+              <span className="mt-1 block text-[10.5px] font-semibold uppercase tracking-wider text-[#d2d8f0] sm:text-xs">
                 {stat.label}
               </span>
             </div>
@@ -350,15 +373,15 @@ export default function PrizesSection() {
                 </div>
 
                 <h3
-                  className="text-lg font-extrabold uppercase tracking-wider sm:text-xl"
+                  className="text-xl font-extrabold uppercase tracking-wider sm:text-2xl"
                   style={{ color: card.accent }}
                 >
                   {card.title}
                 </h3>
-                <p className="mt-1.5 text-xs font-bold tracking-wide text-[#f7f8ff]">
+                <p className="mt-2 text-[13px] font-extrabold tracking-wide text-[#f7f8ff] sm:text-sm">
                   {card.highlight}
                 </p>
-                <p className="mt-3 text-xs leading-relaxed text-[#c2c8e4]">
+                <p className="mt-3 text-[13px] leading-relaxed text-[#d6dcf5]">
                   {card.perks}
                 </p>
                 <p className="mt-auto border-t border-dashed border-[#8b94c2]/25 pt-3.5 text-[11px] font-medium text-[#e6e9fa]">
@@ -409,10 +432,10 @@ export default function PrizesSection() {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#f7f8ff]">
+                    <h3 className="text-[15px] font-extrabold uppercase tracking-wide text-[#f7f8ff] sm:text-base">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#c2c8e4]">
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#d4daf0] sm:text-[13px]">
                       {item.detail}
                     </p>
                   </div>
@@ -437,10 +460,10 @@ export default function PrizesSection() {
               <span className={`block text-[10px] font-semibold tracking-widest ${tier.accent}`}>
                 {tier.tag}
               </span>
-              <h3 className="mt-1 text-base font-extrabold uppercase tracking-wide text-[#f7f8ff]">
+              <h3 className="mt-1 text-base font-extrabold uppercase tracking-wide text-[#f7f8ff] sm:text-lg">
                 {tier.title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#c2c8e4]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#d4daf0]">
                 {tier.detail}
               </p>
             </motion.article>
@@ -462,7 +485,7 @@ export default function PrizesSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-wrap justify-center gap-4">
             {SPONSORS.map((sponsor, idx) => (
               <motion.article
                 key={sponsor.id}
@@ -472,7 +495,7 @@ export default function PrizesSection() {
                 whileInView="visible"
                 viewport={VIEWPORT_MILESTONE}
                 style={{ borderColor: `${sponsor.accent}88` }}
-                className="mmc-card-glass flex flex-col justify-start gap-3 rounded-xl border-2 border-dashed p-5 shadow-[0_12px_30px_rgba(10,8,24,0.68)] transition-transform duration-200 hover:-translate-y-0.5"
+                className="mmc-card-glass flex w-full flex-col justify-start gap-3 rounded-xl border-2 border-dashed p-5 shadow-[0_12px_30px_rgba(10,8,24,0.68)] transition-transform duration-200 hover:-translate-y-0.5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
               >
                 <SponsorLogo id={sponsor.id} name={sponsor.name} />
                 <p className="border-t border-dashed border-[#8b94c2]/25 pt-3 text-xs leading-relaxed text-[#c2c8e4]">
@@ -492,7 +515,24 @@ export default function PrizesSection() {
         </p>
       </div>
 
-      {/* Stepped Pixel-Art Mountain Horizon (pure SVG) */}
+      {/* Stepped Pixel-Art Mountain Horizon + subtle ruined-temple vista behind bottom cards */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[380px] overflow-hidden sm:h-[520px]"
+      >
+        <img
+          src={ruinsSunsetBg}
+          alt=""
+          className="mmc-pixel-art h-full w-full object-cover object-[50%_68%] opacity-38 contrast-[1.06] saturate-[1.1]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #130e29 0%, rgba(19,14,41,0.48) 38%, rgba(17,13,36,0.68) 88%, #110d24 100%)',
+          }}
+        />
+      </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36">
         <svg
           viewBox="0 0 1440 140"

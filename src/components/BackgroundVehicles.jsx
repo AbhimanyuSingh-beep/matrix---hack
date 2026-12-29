@@ -5,9 +5,9 @@ import soaiverseLogo from '../assets/sponsors/soaiverse.png';
 import unstopLogo from '../assets/sponsors/unstop-white.svg';
 
 /**
- * Pure inline SVG + CSS pixel-art vehicles matching the Figma camper-van /
- * retro hackathon vibe (`footer-camp-scene.png`, node 457:2465):
- * - Zero external image requests (bundled local assets only)
+ * Doom / Latverian armored pixel-art vehicles matching the emerald green,
+ * bronze-gold, gunmetal steel & toxic-plasma aesthetic across both pages:
+ * - Zero external image requests (bundled local sponsor assets only)
  * - GPU-only `transform: translate3d(...)` animations
  * - Automatically paused & cleanly static under `prefers-reduced-motion`
  */
@@ -81,70 +81,93 @@ function FlagLogo({ id, name }) {
   }
 }
 
-/** Retro purple/white/orange pixel camper-van cruising along the horizon highway */
+/** Armored Doom / Latverian gunmetal-emerald war-rover cruising along the ruined ridge */
 export function PixelRoadVan({ className = '' }) {
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none select-none overflow-hidden ${className}`}
     >
-      {/* Dashed road lane sitting directly under tires */}
       <div
         className="mmc-highway-cruise flex items-end"
         style={{ width: 'max-content' }}
       >
         <div className="relative flex items-end">
-          {/* Exhaust pixel puffs trailing left */}
-          <span className="mmc-exhaust-puff mr-1 mb-2.5 h-2 w-2 rounded-[1px] bg-[#b57cff]/55" />
+          {/* Toxic emerald & gold plasma exhaust puffs trailing left */}
+          <span className="mmc-exhaust-puff mr-1 mb-2.5 h-2 w-2 rounded-[1px] bg-[#39ff75]/65" />
           <span
-            className="mmc-exhaust-puff mr-1 mb-3.5 h-1.5 w-1.5 rounded-[1px] bg-[#5ce1ff]/45"
+            className="mmc-exhaust-puff mr-1 mb-4 h-1.5 w-1.5 rounded-[1px] bg-[#ffce55]/55"
             style={{ animationDelay: '0.35s' }}
           />
 
-          {/* Pure pixel-art SVG camper van */}
+          {/* Pure pixel-art SVG armored Doom war-rover */}
           <svg
-            width="104"
-            height="54"
-            viewBox="0 0 104 54"
+            width="112"
+            height="56"
+            viewBox="0 0 112 56"
             fill="none"
-            className="mmc-pixel-art shrink-0 drop-shadow-[0_6px_14px_rgba(92,225,255,0.22)]"
+            className="mmc-pixel-art shrink-0 drop-shadow-[0_6px_16px_rgba(57,255,117,0.28)]"
           >
-            {/* Roof rack (orange-red accent from Figma van) */}
-            <rect x="10" y="6" width="46" height="5" fill="#e54b38" />
-            <rect x="14" y="2" width="38" height="4" fill="#ff7355" />
-            {/* Main body (white side + purple front cab) */}
-            <rect x="6" y="11" width="56" height="29" fill="#f3effa" />
-            <rect x="62" y="14" width="24" height="26" fill="#7c56c8" />
-            <rect x="86" y="22" width="10" height="18" fill="#5e3fa3" />
-            {/* Rear side window */}
-            <rect x="14" y="17" width="32" height="14" fill="#2c1d59" />
-            <rect x="14" y="17" width="32" height="3" fill="#ff6b3d" />
-            <rect x="20" y="22" width="12" height="5" fill="#5ce1ff" fillOpacity="0.45" />
-            {/* Front windshield & cab window */}
-            <rect x="66" y="18" width="14" height="10" fill="#1e1340" />
-            <rect x="82" y="18" width="7" height="10" fill="#5ce1ff" fillOpacity="0.42" />
-            {/* Orange bumper & fender stripes */}
-            <rect x="8" y="34" width="50" height="5" fill="#ff7b29" />
-            <rect x="86" y="35" width="12" height="4" fill="#ff7b29" />
-            {/* Glowing headlight */}
-            <rect x="94" y="27" width="4" height="5" fill="#ffe985" />
-            {/* Tail light */}
-            <rect x="4" y="28" width="3" height="6" fill="#ff4f6e" />
-            {/* Rear wheel */}
-            <rect x="18" y="36" width="16" height="14" rx="2" fill="#16112b" />
-            <rect x="22" y="40" width="8" height="6" fill="#7ce8ff" />
-            {/* Front wheel */}
-            <rect x="68" y="36" width="16" height="14" rx="2" fill="#16112b" />
-            <rect x="72" y="40" width="8" height="6" fill="#7ce8ff" />
+            {/* Armored roof turret & exhaust pipes */}
+            <rect x="26" y="4" width="26" height="6" fill="#2d3b33" />
+            <rect x="30" y="6" width="14" height="4" fill="#1b7d37" />
+            <rect x="52" y="6" width="12" height="3" fill="#8f7245" />
+            <rect x="12" y="2" width="4" height="12" fill="#46524b" />
+            <rect x="11" y="2" width="6" height="3" fill="#ffce55" />
+
+            {/* Heavy sloped steel-and-emerald hull */}
+            <rect x="8" y="13" width="60" height="27" fill="#25302a" />
+            <rect x="10" y="15" width="54" height="9" fill="#186b32" />
+            <rect x="68" y="16" width="24" height="24" fill="#1f2923" />
+            <rect x="92" y="24" width="12" height="16" fill="#141c17" />
+
+            {/* Bronze-gold armor belt & rivets (matches Doom's clasps/buckle) */}
+            <rect x="6" y="25" width="60" height="5" fill="#c7953c" />
+            <rect x="14" y="27" width="4" height="2" fill="#422a08" />
+            <rect x="28" y="27" width="4" height="2" fill="#422a08" />
+            <rect x="42" y="27" width="4" height="2" fill="#422a08" />
+            <rect x="56" y="27" width="4" height="2" fill="#422a08" />
+
+            {/* Glowing emerald side vent & cockpit visor */}
+            <rect x="16" y="17" width="14" height="5" fill="#0d1f14" />
+            <rect x="18" y="18" width="10" height="3" fill="#39ff75" />
+            <rect x="38" y="17" width="18" height="5" fill="#0d1f14" />
+            <rect x="40" y="18" width="14" height="3" fill="#28cc5b" />
+            {/* Doom-mask style angled glowing visor */}
+            <rect x="72" y="19" width="16" height="9" fill="#09140e" />
+            <rect x="74" y="21" width="12" height="4" fill="#4dff74" />
+            <rect x="75" y="21" width="4" height="2" fill="#e0ffe6" />
+
+            {/* Lower emerald skirt & bronze bull-bar ram */}
+            <rect x="8" y="34" width="82" height="5" fill="#114722" />
+            <rect x="94" y="34" width="14" height="5" fill="#b88635" />
+            <rect x="104" y="28" width="4" height="10" fill="#ffce55" />
+
+            {/* Glowing toxic-amber headlight & red tail lamp */}
+            <rect x="98" y="26" width="5" height="5" fill="#e3ff99" />
+            <rect x="5" y="26" width="3" height="7" fill="#ff3b4e" />
+
+            {/* Heavy armored wheels with brass-gold rims */}
+            <rect x="16" y="35" width="18" height="16" rx="2" fill="#0b0f0d" />
+            <rect x="20" y="39" width="10" height="8" fill="#46524b" />
+            <rect x="23" y="41" width="4" height="4" fill="#ffce55" />
+
+            <rect x="42" y="37" width="14" height="14" rx="2" fill="#0b0f0d" />
+            <rect x="45" y="40" width="8" height="8" fill="#3b4740" />
+            <rect x="47" y="42" width="4" height="4" fill="#39ff75" />
+
+            <rect x="70" y="35" width="18" height="16" rx="2" fill="#0b0f0d" />
+            <rect x="74" y="39" width="10" height="8" fill="#46524b" />
+            <rect x="77" y="41" width="4" height="4" fill="#ffce55" />
           </svg>
 
-          {/* Warm headlight beam projecting forward */}
+          {/* Fierce emerald-gold tactical headlight beam */}
           <div
-            className="mb-[13px] -ml-1 h-7 w-28 sm:w-40"
+            className="mb-[15px] -ml-1 h-8 w-32 sm:w-44"
             style={{
               background:
-                'linear-gradient(90deg, rgba(255, 233, 133, 0.34) 0%, rgba(255, 233, 133, 0.08) 55%, transparent 100%)',
-              clipPath: 'polygon(0 38%, 100% 0%, 100% 100%, 0 62%)',
+                'linear-gradient(90deg, rgba(162, 255, 117, 0.34) 0%, rgba(255, 206, 85, 0.1) 52%, transparent 100%)',
+              clipPath: 'polygon(0 40%, 100% 0%, 100% 100%, 0 60%)',
             }}
           />
         </div>
@@ -153,7 +176,7 @@ export function PixelRoadVan({ className = '' }) {
   );
 }
 
-/** Retro pixel rocket towing a waving banner/flag of the 5 major official sponsors */
+/** Doom gunmetal-emerald plasma interceptor towing a waving emerald/gold sponsors flag */
 export function PixelSkyShip({ className = '' }) {
   return (
     <div
@@ -163,34 +186,32 @@ export function PixelSkyShip({ className = '' }) {
       <div className="mmc-sky-fly flex items-center">
         {/* Waving trailing banner flag displaying real official major sponsor logos */}
         <div className="mmc-flag-wave relative flex items-center">
-          {/* Two pixel swallowtail ribbon tails streaming off the back edge */}
+          {/* Two pixel swallowtail ribbon tails in Latverian emerald & gold */}
           <div className="mr-[-1px] flex flex-col justify-between gap-2.5">
-            <span className="block h-1.5 w-3 rounded-l-[1px] bg-[#5ce1ff]/70 shadow-[0_0_6px_rgba(92,225,255,0.5)]" />
-            <span className="block h-1.5 w-2 rounded-l-[1px] bg-[#b57cff]/70 shadow-[0_0_6px_rgba(181,124,255,0.5)]" />
+            <span className="block h-1.5 w-3 rounded-l-[1px] bg-[#39ff75]/75 shadow-[0_0_6px_rgba(57,255,117,0.55)]" />
+            <span className="block h-1.5 w-2 rounded-l-[1px] bg-[#ffce55]/75 shadow-[0_0_6px_rgba(255,206,85,0.5)]" />
           </div>
 
-          {/* Dashed retro-terminal sponsor flag body */}
-          <div className="relative flex items-center gap-2.5 rounded-sm border border-dashed border-[#5ce1ff]/80 bg-[#100b28]/92 px-3 py-1.5 shadow-[0_0_18px_rgba(92,225,255,0.22),0_4px_14px_rgba(10,8,24,0.65)]">
-            <span
-              className="absolute -top-[7px] left-2.5 bg-[#0e0b20] px-1.5 text-[7px] font-bold uppercase tracking-[0.2em] text-[#5ce1ff]"
-            >
+          {/* Dashed Latverian emerald & obsidian sponsor flag body */}
+          <div className="relative flex items-center gap-2.5 rounded-sm border border-dashed border-[#34e058]/82 bg-[#07140d]/94 px-3 py-1.5 shadow-[0_0_18px_rgba(45,224,83,0.24),0_4px_14px_rgba(10,8,24,0.68)]">
+            <span className="absolute -top-[7px] left-2.5 bg-[#0e0b20] px-1.5 text-[7px] font-bold uppercase tracking-[0.2em] text-[#4dff74]">
               sponsors
             </span>
             {FLAG_SPONSORS.map((sponsor, idx) => (
               <span key={sponsor.id} className="flex shrink-0 items-center gap-2.5">
                 {idx > 0 && (
-                  <span className="h-3.5 w-[1px] border-l border-dashed border-[#8b94c2]/40" />
+                  <span className="h-3.5 w-[1px] border-l border-dashed border-[#ffce55]/38" />
                 )}
                 <FlagLogo id={sponsor.id} name={sponsor.name} />
               </span>
             ))}
           </div>
 
-          {/* Vertical spreader bar locking the flag to the tow cables */}
-          <span className="h-8 w-[3px] shrink-0 rounded-[1px] bg-[#b57cff] shadow-[0_0_8px_rgba(181,124,255,0.65)]" />
+          {/* Brass-gold vertical spreader bar */}
+          <span className="h-8 w-[3px] shrink-0 rounded-[1px] bg-[#ffce55] shadow-[0_0_8px_rgba(255,206,85,0.65)]" />
         </div>
 
-        {/* Twin tow lines linking banner spreader bar to rocket tail fins */}
+        {/* Twin emerald & gold energy tow cables */}
         <svg
           width="28"
           height="32"
@@ -203,7 +224,7 @@ export function PixelSkyShip({ className = '' }) {
             y1="2"
             x2="28"
             y2="9"
-            stroke="#5ce1ff"
+            stroke="#39ff75"
             strokeWidth="1.2"
             strokeOpacity="0.82"
           />
@@ -212,43 +233,46 @@ export function PixelSkyShip({ className = '' }) {
             y1="30"
             x2="28"
             y2="23"
-            stroke="#b57cff"
+            stroke="#ffce55"
             strokeWidth="1.2"
             strokeOpacity="0.82"
           />
         </svg>
 
-        {/* Retro pixel rocket pulling the sponsor banner */}
+        {/* Armored emerald-steel Doom plasma interceptor pulling the banner */}
         <div className="relative flex shrink-0 items-center">
           <span
-            className="mr-[-2px] h-2 w-2.5 rounded-l-full opacity-90"
+            className="mr-[-2px] h-2.5 w-3 rounded-l-full opacity-95"
             style={{
               background:
-                'linear-gradient(90deg, rgba(92,225,255,0.2) 0%, rgba(255,174,66,0.95) 65%, #fff5cc 100%)',
-              boxShadow: '0 0 8px rgba(255,174,66,0.75)',
+                'linear-gradient(90deg, rgba(57,255,117,0.18) 0%, rgba(57,255,117,0.92) 65%, #e2ffe8 100%)',
+              boxShadow: '0 0 10px rgba(57,255,117,0.8)',
             }}
           />
           <svg
-            width="44"
+            width="48"
             height="22"
-            viewBox="0 0 38 18"
+            viewBox="0 0 42 18"
             fill="none"
-            className="mmc-pixel-art shrink-0 drop-shadow-[0_0_12px_rgba(92,225,255,0.65)]"
+            className="mmc-pixel-art shrink-0 drop-shadow-[0_0_12px_rgba(57,255,117,0.6)]"
           >
-            {/* Tail fins */}
-            <rect x="0" y="1" width="6" height="4" fill="#ff4f6e" />
-            <rect x="0" y="13" width="6" height="4" fill="#ff4f6e" />
-            {/* Thruster flame tip */}
-            <rect x="0" y="7" width="4" height="4" fill="#ffd154" />
-            {/* Fuselage */}
-            <rect x="4" y="4" width="22" height="10" fill="#f7f8ff" />
-            <rect x="8" y="4" width="12" height="3" fill="#b57cff" />
-            {/* Cockpit glass */}
-            <rect x="18" y="6" width="6" height="5" fill="#5ce1ff" />
-            <rect x="19" y="6" width="2" height="2" fill="#ffffff" />
-            {/* Nose cone */}
-            <rect x="26" y="5" width="6" height="8" fill="#4da3ff" />
-            <rect x="32" y="7" width="6" height="4" fill="#5ce1ff" />
+            {/* Swept dark-emerald armored wing fins */}
+            <rect x="0" y="1" width="8" height="4" fill="#1b7d37" />
+            <rect x="0" y="13" width="8" height="4" fill="#1b7d37" />
+            <rect x="2" y="0" width="4" height="2" fill="#ffce55" />
+            <rect x="2" y="16" width="4" height="2" fill="#ffce55" />
+            {/* Plasma thruster core */}
+            <rect x="0" y="7" width="4" height="4" fill="#4dff74" />
+            {/* Gunmetal & bronze fuselage */}
+            <rect x="4" y="4" width="24" height="10" fill="#2d3b33" />
+            <rect x="8" y="4" width="14" height="3" fill="#229944" />
+            <rect x="6" y="11" width="18" height="2" fill="#c7953c" />
+            {/* Glowing emerald visor slit */}
+            <rect x="19" y="6" width="7" height="4" fill="#09140e" />
+            <rect x="20" y="7" width="5" height="2" fill="#4dff74" />
+            {/* Sharp armored steel-gold nose cone */}
+            <rect x="28" y="5" width="7" height="8" fill="#4d5c54" />
+            <rect x="35" y="7" width="7" height="4" fill="#ffce55" />
           </svg>
         </div>
       </div>
@@ -257,8 +281,8 @@ export function PixelSkyShip({ className = '' }) {
 }
 
 /**
- * Downward-pointing pixel rocket riding the glowing scroll line in `GlowingTimeline.jsx`
- * so the blue -> purple -> amber beam reads as its plasma exhaust trail.
+ * Downward-pointing Doom armored emerald/gold drop-pod riding the glowing vertical
+ * scroll line in `GlowingTimeline.jsx`.
  */
 export function PixelTimelineRocket() {
   return (
@@ -267,53 +291,64 @@ export function PixelTimelineRocket() {
       className="pointer-events-none relative flex select-none flex-col items-center"
       style={{ marginTop: '-18px' }}
     >
-      {/* Flickering pixel exhaust plume merging upward into the glowing timeline beam */}
+      {/* Flickering plasma exhaust plume blending upward into the timeline beam */}
       <div className="mmc-flame-flicker relative -mb-[2px] flex flex-col items-center">
         <span
           className="block h-5 w-2.5 rounded-t-full opacity-95"
           style={{
             background:
-              'linear-gradient(180deg, rgba(92,225,255,0.2) 0%, rgba(181,124,255,0.68) 32%, rgba(255,174,66,0.96) 76%, #fff5cc 100%)',
-            boxShadow: '0 0 12px 3px rgba(255,174,66,0.68)',
+              'linear-gradient(180deg, rgba(57,255,117,0.22) 0%, rgba(255,174,66,0.88) 45%, rgba(255,206,85,0.96) 78%, #fff6d1 100%)',
+            boxShadow: '0 0 12px 3px rgba(57,255,117,0.58)',
           }}
         />
       </div>
 
-      {/* Pure pixel-art SVG rocket pointing straight down along the spine */}
+      {/* Pure pixel-art SVG armored Doom drop-pod / plasma missile pointing straight down */}
       <svg
-        width="30"
-        height="42"
-        viewBox="0 0 30 42"
+        width="32"
+        height="44"
+        viewBox="0 0 32 44"
         fill="none"
-        className="mmc-pixel-art shrink-0 drop-shadow-[0_0_12px_rgba(92,225,255,0.68)]"
+        className="mmc-pixel-art shrink-0 drop-shadow-[0_0_12px_rgba(57,255,117,0.62)]"
       >
-        {/* Engine nozzle & hot core */}
-        <rect x="11" y="0" width="8" height="4" fill="#ffd154" />
-        <rect x="9" y="2" width="12" height="3" fill="#473873" />
-        {/* Side red pixel fins */}
-        <rect x="3" y="5" width="5" height="9" fill="#ff4f6e" />
-        <rect x="1" y="9" width="3" height="5" fill="#d93253" />
-        <rect x="22" y="5" width="5" height="9" fill="#ff4f6e" />
-        <rect x="26" y="9" width="3" height="5" fill="#d93253" />
-        {/* Fuselage */}
-        <rect x="8" y="5" width="14" height="22" fill="#f7f8ff" />
-        <rect x="8" y="5" width="3" height="22" fill="#d5dbf5" />
-        {/* Purple stripe band */}
-        <rect x="8" y="20" width="14" height="4" fill="#b57cff" />
-        {/* Glowing cyan cockpit porthole */}
-        <rect x="11" y="10" width="8" height="7" fill="#1e1340" />
-        <rect x="12" y="11" width="6" height="5" fill="#5ce1ff" />
-        <rect x="13" y="11" width="2" height="2" fill="#ffffff" />
-        {/* Nose cone pointing down */}
-        <rect x="9" y="27" width="12" height="5" fill="#4da3ff" />
-        <rect x="11" y="32" width="8" height="5" fill="#5ce1ff" />
-        <rect x="13" y="37" width="4" height="5" fill="#f7f8ff" />
+        {/* Heavy thruster bell */}
+        <rect x="12" y="0" width="8" height="4" fill="#4dff74" />
+        <rect x="9" y="2" width="14" height="3" fill="#25302a" />
+
+        {/* Swept Latverian emerald & gold armor fins */}
+        <rect x="2" y="6" width="6" height="10" fill="#187a34" />
+        <rect x="0" y="10" width="3" height="6" fill="#0d4a1e" />
+        <rect x="4" y="6" width="2" height="10" fill="#ffce55" />
+
+        <rect x="24" y="6" width="6" height="10" fill="#187a34" />
+        <rect x="29" y="10" width="3" height="6" fill="#0d4a1e" />
+        <rect x="26" y="6" width="2" height="10" fill="#ffce55" />
+
+        {/* Gunmetal steel hull */}
+        <rect x="8" y="5" width="16" height="23" fill="#324038" />
+        <rect x="8" y="5" width="3" height="23" fill="#4e6156" />
+        <rect x="21" y="5" width="3" height="23" fill="#1b241f" />
+
+        {/* Emerald armor chest plate & gold belt band */}
+        <rect x="10" y="19" width="12" height="5" fill="#1f9941" />
+        <rect x="8" y="24" width="16" height="3" fill="#c7953c" />
+
+        {/* Doom-mask angled glowing emerald visor */}
+        <rect x="10" y="10" width="12" height="7" fill="#08120c" />
+        <rect x="11" y="12" width="4" height="3" fill="#4dff74" />
+        <rect x="17" y="12" width="4" height="3" fill="#4dff74" />
+        <rect x="15" y="11" width="2" height="5" fill="#1f2923" />
+
+        {/* Armored bronze-steel piercing nose cone pointing down */}
+        <rect x="10" y="27" width="12" height="5" fill="#48574f" />
+        <rect x="12" y="32" width="8" height="6" fill="#c7953c" />
+        <rect x="14" y="38" width="4" height="6" fill="#4dff74" />
       </svg>
 
-      {/* Leading glow right at the nose tip */}
+      {/* Leading emerald plasma core at nose tip */}
       <span
-        className="-mt-1 h-2.5 w-2.5 rounded-full bg-[#5ce1ff]/80"
-        style={{ boxShadow: '0 0 12px 4px rgba(92,225,255,0.65)' }}
+        className="-mt-1 h-2.5 w-2.5 rounded-full bg-[#4dff74]/90"
+        style={{ boxShadow: '0 0 12px 4px rgba(57,255,117,0.72)' }}
       />
     </div>
   );

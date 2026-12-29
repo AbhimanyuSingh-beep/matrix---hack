@@ -120,10 +120,10 @@ export default function TimelineMilestone({
 
   const active = isIlluminated || isExpanded;
   const isKeyMoment =
-    item.id === 'day1-speaker-session' ||
-    item.id === 'day1-round1-implementation' ||
-    item.id === 'day2-code-freeze' ||
-    item.id === 'day2-prize-closing';
+    item.id === 'day1-speaker-theme' ||
+    item.id === 'day1-drill-begins' ||
+    item.id === 'day2-submission' ||
+    item.id === 'day2-results';
 
   return (
     <motion.li
@@ -251,7 +251,7 @@ export default function TimelineMilestone({
                   {slotBadge}
                 </span>
                 {isKeyMoment && (
-                  <span className="rounded-sm border border-[#ffd154]/65 bg-[#ffd154]/14 px-2 py-0.5 font-bold tracking-[0.1em] text-[#ffe9a8]">
+                  <span className="rounded-sm border border-[#ffd154] bg-[#ffd154]/20 px-2 py-0.5 font-extrabold tracking-[0.12em] text-[#fff1bd] shadow-[0_0_12px_rgba(255,209,84,0.25)]">
                     ★ KEY
                   </span>
                 )}
@@ -265,33 +265,35 @@ export default function TimelineMilestone({
             <FlourishDivider active={active} color={style.hex} className="mt-0.5 h-2.5 w-16 opacity-80" />
 
             {/* Bold uppercase title echoing FIRST PRIZE / SECOND PRIZE */}
-            <h4 className="text-base font-extrabold uppercase tracking-wide text-[#f7f8ff] sm:text-lg lg:text-[1.22rem]">
+            <h4 className="text-lg font-extrabold uppercase tracking-wide text-[#f7f8ff] sm:text-xl lg:text-[1.35rem]">
               {item.title}
             </h4>
 
             {/* Prominent date/time readout matching prize-amount accent */}
-            <p className={`text-sm font-bold tracking-wide sm:text-base ${style.dateText}`}>
+            <p className={`text-[15px] font-extrabold tracking-wide sm:text-[1.08rem] ${style.dateText}`}>
               {item.dateLabel}
               {!item.confirmed && (
-                <span className="ml-2 rounded-sm border border-[#8b94c2]/35 bg-[#f7f8ff]/5 px-1.5 py-0.5 align-middle text-[9px] font-medium uppercase tracking-widest text-[#c2c8e4]">
+                <span className="ml-2 rounded-sm border border-[#8b94c2]/45 bg-[#f7f8ff]/8 px-1.5 py-0.5 align-middle text-[9.5px] font-semibold uppercase tracking-widest text-[#d6dcf5]">
                   tentative
                 </span>
               )}
             </p>
 
             {/* Concise description */}
-            <p className="text-[12.5px] leading-relaxed text-[#c2c8e4] sm:text-[13px]">
+            <p className="text-[13px] leading-relaxed text-[#d2d8f0] sm:text-[13.5px]">
               {item.description}
             </p>
 
-            {/* YAML inline metadata line mirroring `perks: [...]` */}
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#8b94c2]/25 pt-3 text-[11px]">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#c2c8e4]">
+            {/* Highlighted inline time & venue line */}
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#8b94c2]/25 pt-3 text-xs">
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[#eef1ff]">
                 <span>
-                  <span className="text-[#8b94c2]">time:</span> {item.time}
+                  <span className="font-normal text-[#9aa4d2]">time:</span>{' '}
+                  <span className="font-bold">{item.time}</span>
                 </span>
                 <span>
-                  <span className="text-[#8b94c2]">venue:</span> {item.venue}
+                  <span className="font-normal text-[#9aa4d2]">venue:</span>{' '}
+                  <span className="font-bold">{item.venue}</span>
                 </span>
               </div>
 
@@ -392,7 +394,7 @@ export default function TimelineMilestone({
                       <span>{canExportIcs ? 'add_ics' : 'ics: locked'}</span>
                     </button>
 
-                    {item.id === 'day2-prize-closing' && (
+                    {item.id === 'day2-results' && (
                       <a
                         href="#prizes"
                         onClick={(e) => e.stopPropagation()}

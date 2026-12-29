@@ -1,5 +1,5 @@
 import { motion, useTransform } from 'motion/react';
-import twilightRoadBg from '../assets/twilight-road-bg.png';
+import ruinsSunsetBg from '../assets/ruins-sunset-bg.jpg';
 import { PixelRoadVan } from './BackgroundVehicles';
 import SafeBoundary from './SafeBoundary';
 
@@ -68,13 +68,21 @@ export default function TimelineAtmosphere({ scrollYProgress }) {
         }}
       />
 
-      {/* 2. Subtle sticky twilight road artwork (`457:2456`) */}
-      <img
-        src={twilightRoadBg}
-        alt=""
-        decoding="async"
-        className="mmc-pixel-art sticky top-0 h-[100svh] w-full object-cover object-[50%_74%] opacity-20 mix-blend-screen saturate-[1.15] contrast-[1.1]"
-      />
+      {/* 2. Atmospheric ruined-temple purple mountains & golden sunset pixel vista anchored cleanly at horizon */}
+      <div className="absolute inset-x-0 bottom-0 h-[560px] w-full overflow-hidden sm:h-[720px]">
+        <img
+          src={ruinsSunsetBg}
+          alt=""
+          className="mmc-pixel-art h-full w-full object-cover object-[50%_72%] opacity-46 contrast-[1.08] saturate-[1.1]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #100c26 0%, rgba(16,12,38,0.42) 34%, rgba(17,13,36,0.52) 72%, #110d24 100%)',
+          }}
+        />
+      </div>
 
       {/* 3. Subtle retro dot grid centered around spine */}
       <div

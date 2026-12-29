@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import footerCampScene from './assets/footer-camp-scene.png';
+import doomDeskBg from './assets/doom-desk-bg.png';
+import matrixLogo from './assets/matrix-logo.png';
 import { EASE_OUT_EXPO, SPRING_TACTILE } from './components/motionPresets';
 import SafeBoundary from './components/SafeBoundary';
 import PrizesPage from './pages/PrizesPage';
@@ -52,28 +53,22 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('schedule')}
-              className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ce1ff]"
+              className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5ce1ff]"
             >
-              <span
-                className="text-sm tracking-wide text-[#f7f8ff]"
-                style={{
-                  fontFamily: 'var(--font-pixel)',
-                  textShadow: '0 0 16px rgba(92, 225, 255, 0.45)',
-                }}
-              >
-                MATRIX
-              </span>
-              <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#c2c8e4] sm:inline">
+              <img
+                src={matrixLogo}
+                alt="The Matrix Club official logo"
+                className="h-9 w-auto shrink-0 object-contain drop-shadow-[0_0_12px_rgba(92,225,255,0.4)] sm:h-10"
+              />
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-[#c2c8e4] sm:inline">
                 The Matrix Club
               </span>
             </button>
 
             <nav
               aria-label="Primary navigation"
-              className="flex items-center gap-4 text-[11px] uppercase tracking-[0.16em] sm:gap-6"
+              className="flex items-center gap-6 text-[11px] uppercase tracking-[0.16em] sm:gap-8"
             >
-              <span className="hidden text-[#8b94c2] md:inline">Events</span>
-
               {NAV_PAGES.map((item) => {
                 const isActive = page === item.id;
                 return (
@@ -100,9 +95,6 @@ export default function App() {
                   </button>
                 );
               })}
-
-              <span className="hidden text-[#8b94c2] md:inline">Tracks</span>
-              <span className="hidden text-[#8b94c2] md:inline">FAQ</span>
             </nav>
 
             <span className="hidden rounded-sm border border-dashed border-[#b57cff]/65 bg-[#b57cff]/12 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e2cbff] sm:inline-flex">
@@ -141,25 +133,54 @@ export default function App() {
           </AnimatePresence>
         </div>
 
-        {/* Shared pixel campfire footer */}
+        {/* Shared cinematic pixel Doom-desk footer (replaces old red-mascot camp banner) */}
         <footer
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-          className="relative overflow-hidden bg-[#110d24]"
+          className="relative overflow-hidden border-t border-dashed border-[#ffae42]/28 bg-[#0a0818]"
         >
-          <div className="relative h-44 w-full overflow-hidden sm:h-64 lg:h-72">
+          <div className="relative h-60 w-full overflow-hidden sm:h-80 lg:h-[420px]">
             <img
-              src={footerCampScene}
-              alt="The Matrix Club pixel mascot by a campfire next to a camper van under a full moon"
-              decoding="async"
-              className="mmc-pixel-art h-full w-full object-cover object-[50%_68%] opacity-88 contrast-[1.08] saturate-[1.1]"
+              src={doomDeskBg}
+              alt="Doom Slayer hacking at a retro pixel CRT desk overlooking a sunset valley"
+              className="mmc-pixel-art h-full w-full object-cover object-[50%_54%] opacity-92 contrast-[1.06] saturate-[1.06]"
+            />
+            {/* Seamless twilight purple/indigo blend into page above & credit bar below */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, #110d24 0%, rgba(17,13,36,0.12) 18%, rgba(10,8,24,0.08) 70%, #0a0818 100%)',
+              }}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0818] via-[#110d24]/15 to-[#110d24]/92"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse 80% 90% at 50% 50%, transparent 45%, rgba(10,8,24,0.58) 100%)',
+              }}
             />
+            {/* Floating terminal caption badge inside the scene */}
+            <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 sm:bottom-5">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-dashed border-[#ffae42]/65 bg-[#0a0818]/86 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#ffd599] shadow-[0_0_20px_rgba(255,174,66,0.24)] sm:text-[11px]">
+                <span className="text-[#5ce1ff]" aria-hidden="true">
+                  $
+                </span>
+                <span>24 hours &middot; build bold &middot; ship tatva &apos;27</span>
+              </span>
+            </div>
           </div>
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 bg-[#0a0818] px-5 py-5 text-[11px] text-[#8b94c2] sm:flex-row sm:px-8 lg:px-10">
-            <span>The Matrix Club &middot; VIT Bhopal University</span>
+            <span className="inline-flex items-center gap-2">
+              <img
+                src={matrixLogo}
+                alt=""
+                aria-hidden="true"
+                className="h-5 w-auto shrink-0 object-contain opacity-90"
+              />
+              <span>The Matrix Club &middot; VIT Bhopal University</span>
+            </span>
             <span>Tatva &apos;27 &middot; 23–24 Jan 2027</span>
           </div>
         </footer>
