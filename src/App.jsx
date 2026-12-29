@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import doomDeskBg from './assets/doom-desk-bg.png';
 import matrixLogo from './assets/matrix-logo.png';
+import CoordinatorsSection from './components/CoordinatorsSection';
 import { EASE_OUT_EXPO, SPRING_TACTILE } from './components/motionPresets';
 import SafeBoundary from './components/SafeBoundary';
 import PrizesPage from './pages/PrizesPage';
@@ -132,6 +133,9 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* Shared Faculty & Student Coordinators contact section */}
+        <CoordinatorsSection />
 
         {/* Shared cinematic pixel Doom-desk footer (replaces old red-mascot camp banner) */}
         <footer
