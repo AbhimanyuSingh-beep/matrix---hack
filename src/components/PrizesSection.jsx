@@ -178,8 +178,8 @@ export default function PrizesSection() {
           <span className="text-[#5ce1ff]" aria-hidden="true">
             $
           </span>
-          <span>V1. PRIZES</span>
-          <span className="text-[#b57cff]">.yml</span>
+          <span>WHATEVER IT</span>
+          <span className="text-[#b57cff]">TAKES</span>
           <span
             aria-hidden="true"
             className="mmc-cursor-blink ml-1 inline-block h-[0.92em] w-[0.45em] translate-y-[1px] bg-[#ffd154]"
@@ -399,10 +399,11 @@ export default function PrizesSection() {
               className="text-sm tracking-wide text-[#f7f8ff] sm:text-lg"
               style={{ fontFamily: 'var(--font-pixel)' }}
             >
-              <span className="text-[#5ce1ff]">$</span> WHAT YOU WIN
+              <span className="text-[#5ce1ff]">$</span> RIP{' '}
+              <span className="text-[#ffae42]">&amp;</span> SHIP
             </h2>
             <p className="mt-2.5 text-xs text-[#c2c8e4]">
-              # internships, credits, hardware, swags, merch &amp; more across tiers
+              # what you win &middot; internships, credits, hardware, swags &amp; more
             </p>
           </div>
 
