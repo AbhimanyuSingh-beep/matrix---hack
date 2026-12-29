@@ -291,9 +291,9 @@ export default function ScheduleHero({ stats }) {
           variants={heroRevealVariants}
           initial="hidden"
           animate="visible"
-          className="mt-4 inline-flex items-center gap-3 rounded-xl border-2 border-dashed border-[#5ce1ff] bg-[#5ce1ff]/16 px-6 py-3 text-xl font-extrabold tracking-[0.07em] text-[#f7f8ff] shadow-[0_0_30px_rgba(92,225,255,0.34)] transition hover:bg-[#5ce1ff]/24 active:scale-95 sm:px-8 sm:py-3.5 sm:text-3xl md:text-[2.15rem]"
+          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-dashed border-[#5ce1ff]/85 bg-[#5ce1ff]/14 px-4 py-1.5 text-sm font-extrabold tracking-[0.06em] text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.24)] transition hover:bg-[#5ce1ff]/22 active:scale-95 sm:px-5 sm:py-2 sm:text-base md:text-lg"
         >
-          <Calendar className="h-6 w-6 shrink-0 text-[#5ce1ff] sm:h-7 sm:w-7 md:h-8 md:w-8" aria-hidden="true" />
+          <Calendar className="h-4 w-4 shrink-0 text-[#5ce1ff] sm:h-5 sm:w-5" aria-hidden="true" />
           <span>23–24 JAN 2027</span>
         </motion.a>
 
