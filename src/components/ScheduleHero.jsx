@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Calendar, ExternalLink } from 'lucide-react';
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
-import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
 import soaiverseLogo from '../assets/sponsors/soaiverse.png';
 import unstopLogo from '../assets/sponsors/unstop-white.svg';
@@ -18,14 +17,14 @@ import { heroRevealVariants } from './motionPresets';
  * Paste the official Google Form registration URL here once ready.
  * While empty, the hero reserves the exact slot with a "Coming Soon" button.
  */
-const REGISTRATION_FORM_URL = '';
+const REGISTRATION_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdrFKhaX1pzHFfhqYUmdl_C_Fvdh6YNA_Ql1oJISMEjJAnlTw/viewform';
 
 const HERO_SPONSORS = [
   { id: 'soaiverse', name: 'SoAIverse' },
   { id: 'osen', name: 'OSEN' },
   { id: 'unstop', name: 'Unstop' },
   { id: 'gfg', name: 'GeeksforGeeks' },
-  { id: 'hack2skill', name: 'Hack2Skill' },
 ];
 
 function HeroSponsorMini({ id, name }) {
@@ -58,6 +57,7 @@ function HeroSponsorMini({ id, name }) {
         />
       );
     case 'gfg':
+    default:
       return (
         <span className="inline-flex shrink-0 items-center gap-1">
           <img
@@ -66,18 +66,6 @@ function HeroSponsorMini({ id, name }) {
             className="h-3 w-auto shrink-0 object-contain"
           />
           <span className="text-[10px] font-bold text-[#62d67c]">GFG</span>
-        </span>
-      );
-    case 'hack2skill':
-    default:
-      return (
-        <span className="inline-flex shrink-0 items-center gap-1">
-          <img
-            src={hack2skillLogo}
-            alt={name}
-            className="h-3 w-[32px] shrink-0 object-contain"
-          />
-          <span className="text-[10px] font-bold text-[#d4daf0]">Hack2Skill</span>
         </span>
       );
   }

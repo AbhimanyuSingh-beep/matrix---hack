@@ -1,5 +1,4 @@
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
-import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
 import soaiverseLogo from '../assets/sponsors/soaiverse.png';
 import unstopLogo from '../assets/sponsors/unstop-white.svg';
@@ -17,7 +16,6 @@ const FLAG_SPONSORS = [
   { id: 'osen', name: 'OSEN' },
   { id: 'unstop', name: 'Unstop' },
   { id: 'gfg', name: 'GeeksforGeeks' },
-  { id: 'hack2skill', name: 'Hack2Skill' },
 ];
 
 function FlagLogo({ id, name }) {
@@ -52,6 +50,7 @@ function FlagLogo({ id, name }) {
         />
       );
     case 'gfg':
+    default:
       return (
         <span className="flex shrink-0 items-center gap-1">
           <img
@@ -61,20 +60,6 @@ function FlagLogo({ id, name }) {
           />
           <span className="whitespace-nowrap text-[10px] font-bold tracking-tight text-[#62d67c]">
             GeeksforGeeks
-          </span>
-        </span>
-      );
-    case 'hack2skill':
-    default:
-      return (
-        <span className="flex shrink-0 items-center gap-1.5">
-          <img
-            src={hack2skillLogo}
-            alt={name}
-            className="h-4 w-[42px] shrink-0 object-contain"
-          />
-          <span className="whitespace-nowrap text-[9.5px] font-bold tracking-wide text-[#d4daf0]">
-            Hack2Skill
           </span>
         </span>
       );

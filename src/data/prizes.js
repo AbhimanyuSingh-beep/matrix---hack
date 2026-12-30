@@ -15,7 +15,7 @@ export const HEADLINE_REWARD = {
   alt: 'Pixel art gold first place trophy',
   stats: [
     { value: '₹10–12L+', label: 'AI Credits Pool' },
-    { value: '07', label: 'Partner Brands' },
+    { value: '06', label: 'Partner Brands' },
     { value: 'TOP 10+', label: 'Rewarded Teams' },
   ],
 };
@@ -121,7 +121,7 @@ export const LOOT_SHOWCASE = [
     id: 'goodies',
     icon: 'gift',
     title: 'Goodies & Tees',
-    detail: 'T-shirts, books & surprise drops from OSEN, Hack2Skill & Unstop.',
+    detail: 'T-shirts, books & surprise drops from OSEN & Unstop.',
     accent: '#ff6b9d',
   },
   {
@@ -180,12 +180,6 @@ export const SPONSORS = [
     name: 'OSEN',
     perk: '₹10–12L AI credits, 1 Judge, 1 Mentor, GitHub stickers, AWS swags, tees & book',
     accent: '#ffae42',
-  },
-  {
-    id: 'hack2skill',
-    name: 'Hack2Skill',
-    perk: 'Goodies',
-    accent: '#4da3ff',
   },
   {
     id: 'gfg',

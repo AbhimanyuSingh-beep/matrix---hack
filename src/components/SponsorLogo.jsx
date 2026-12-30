@@ -1,5 +1,4 @@
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
-import hack2skillLogo from '../assets/sponsors/hack2skill.png';
 import interviewBuddyLogo from '../assets/sponsors/interviewbuddy.svg';
 import mojoAuthLogo from '../assets/sponsors/mojoauth.png';
 import osenLogo from '../assets/sponsors/osen-white.png';
@@ -34,20 +33,6 @@ export default function SponsorLogo({ id, name }) {
             alt={`${name} official logo`}
             className="h-10 w-auto shrink-0 object-contain"
           />
-        </div>
-      );
-
-    case 'hack2skill':
-      return (
-        <div className="flex h-12 shrink-0 items-center gap-2.5">
-          <img
-            src={hack2skillLogo}
-            alt={`${name} official logo`}
-            className="h-8 w-[84px] shrink-0 object-contain"
-          />
-          <span className="whitespace-nowrap text-xs font-bold tracking-wide text-[#c2c8e4]">
-            Hack2Skill
-          </span>
         </div>
       );
 
