@@ -25,8 +25,7 @@ export const EVENT_META = {
 export const SPEAKER = {
   name: 'Anoushka Arun',
   role: 'Guest Speaker',
-  achievementTitle: 'Government client interaction expert',
-  achievementOrg: 'Tagglabs · Full-time',
+  achievementTitle: 'Creative & Brand strategist',
   session: 'Speaker Session & Theme Release',
   dateTime: '23 Jan 2027 · 11:00 AM',
   venue: 'AB-2 Auditorium 1 & 2',

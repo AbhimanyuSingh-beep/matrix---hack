@@ -79,9 +79,6 @@ export default function SpeakerCompanion({ active = false }) {
             <span className="block text-[9.5px] font-medium text-[#d8def5] sm:text-[10px] lg:text-[10.5px]">
               {SPEAKER.achievementTitle}
             </span>
-            <span className="mt-0.5 block text-[9px] text-[#8b94c2] lg:text-[9.5px]">
-              {SPEAKER.achievementOrg}
-            </span>
           </figcaption>
         </figure>
 
