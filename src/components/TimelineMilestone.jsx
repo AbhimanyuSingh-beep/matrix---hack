@@ -364,7 +364,7 @@ export default function TimelineMilestone({
         </motion.div>
       </div>
 
-      {/* Linked subtle keynote speaker profile occupying SLOT_01's right side */}
+      {/* Linked subtle guest speaker profile occupying SLOT_01's right side */}
       {hasSpeakerCompanion && (
         <div className="relative md:col-start-2 md:pl-2 md:pt-0">
           <SpeakerCompanion active={active} />

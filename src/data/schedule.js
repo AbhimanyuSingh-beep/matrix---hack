@@ -24,7 +24,9 @@ export const EVENT_META = {
 
 export const SPEAKER = {
   name: 'Anoushka Arun',
-  role: 'Keynote Speaker',
+  role: 'Guest Speaker',
+  achievementTitle: 'Government client interaction expert',
+  achievementOrg: 'Tagglabs · Full-time',
   session: 'Speaker Session & Theme Release',
   dateTime: '23 Jan 2027 · 11:00 AM',
   venue: 'AB-2 Auditorium 1 & 2',
@@ -49,7 +51,7 @@ export const SCHEDULE_EVENTS = [
     duration: 'Session',
     title: 'Speaker Session & Theme Release',
     description:
-      'Keynote speaker session followed by the official Tatva \'27 theme release.',
+      'Guest speaker session followed by the official Tatva \'27 theme release.',
     venue: 'AB-2 Auditorium 1 & 2',
     lead: 'Anoushka Arun',
     format: 'In-Person · Speaker & Launch',

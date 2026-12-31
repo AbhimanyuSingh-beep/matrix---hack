@@ -160,6 +160,26 @@ export default function App() {
               }}
             />
           </div>
+          {/* Unique terminal-highlighted tagline strip below the group photo */}
+          <div className="border-y border-dashed border-[#5ce1ff]/30 bg-gradient-to-r from-[#0a0818] via-[#131032] to-[#0a0818] px-4 py-5 text-center sm:px-8 sm:py-6">
+            <div className="mx-auto inline-flex max-w-full flex-col items-center gap-2 rounded-xl border border-dashed border-[#5ce1ff]/50 bg-[#0d0a22]/85 px-5 py-3 shadow-[0_0_28px_rgba(92,225,255,0.16),0_0_48px_rgba(181,124,255,0.12)] sm:px-8 sm:py-3.5">
+              <p
+                className="flex flex-wrap items-center justify-center gap-x-2 text-[11px] uppercase tracking-[0.12em] text-[#f7f8ff] sm:text-[13px] md:text-[15px]"
+                style={{ fontFamily: 'var(--font-pixel)' }}
+              >
+                <span className="text-[#5ce1ff]" aria-hidden="true">
+                  $
+                </span>
+                <span className="mmc-gold-text">Team Behind</span>
+                <span className="text-[#f7f8ff]">Tatva &apos;27</span>
+              </p>
+              <p className="text-[11px] tracking-wide text-[#c2c8e4] sm:text-xs">
+                <span className="text-[#b57cff]">//</span> the builders, dreamers &amp; late-night crew of{' '}
+                <span className="font-semibold text-[#f0f3ff]">The Matrix Club</span>
+              </p>
+            </div>
+          </div>
+
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 bg-[#0a0818] py-5 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] text-[11px] text-[#8b94c2] sm:flex-row sm:px-8 lg:px-10">
             <span className="inline-flex items-center gap-2">
               <img

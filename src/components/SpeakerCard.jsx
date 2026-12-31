@@ -50,7 +50,7 @@ export function LinkedInIcon({ className = 'h-3.5 w-3.5' }) {
 export default function SpeakerCompanion({ active = false }) {
   return (
     <motion.aside
-      aria-label={`Keynote speaker: ${SPEAKER.name}`}
+      aria-label={`Guest speaker: ${SPEAKER.name}`}
       initial={{ opacity: 0, x: 24, y: 12 }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={VIEWPORT_MILESTONE}
@@ -62,20 +62,30 @@ export default function SpeakerCompanion({ active = false }) {
       }`}
     >
       <div className="mb-3 flex items-center justify-between gap-2 text-[9.5px] font-medium tracking-[0.14em] text-[#7e8ab8]">
-        <span># keynote_speaker</span>
+        <span># guest_speaker</span>
         <span className="uppercase text-[#6e7aa8]">slot_01</span>
       </div>
 
-      <div className="flex items-center gap-3.5 sm:gap-4 lg:gap-5">
-        <img
-          src={speakerPhoto}
-          alt={`${SPEAKER.name} — ${SPEAKER.role}`}
-          width="1240"
-          height="1114"
-          className="h-20 w-20 shrink-0 rounded-lg object-cover object-[50%_20%] ring-1 ring-[#8b94c2]/35 sm:h-24 sm:w-24 md:h-32 md:w-32 lg:h-40 lg:w-40 lg:rounded-xl"
-        />
+      <div className="flex items-start gap-3.5 sm:gap-4 lg:gap-5">
+        <figure className="w-20 shrink-0 sm:w-24 md:w-32 lg:w-40">
+          <img
+            src={speakerPhoto}
+            alt={`${SPEAKER.name} — ${SPEAKER.role}`}
+            width="1240"
+            height="1114"
+            className="h-20 w-20 rounded-lg object-cover object-[50%_20%] ring-1 ring-[#8b94c2]/35 sm:h-24 sm:w-24 md:h-32 md:w-32 lg:h-40 lg:w-40 lg:rounded-xl"
+          />
+          <figcaption className="mt-2 border-t border-dashed border-[#8b94c2]/25 pt-1.5 text-center leading-tight">
+            <span className="block text-[9.5px] font-medium text-[#d8def5] sm:text-[10px] lg:text-[10.5px]">
+              {SPEAKER.achievementTitle}
+            </span>
+            <span className="mt-0.5 block text-[9px] text-[#8b94c2] lg:text-[9.5px]">
+              {SPEAKER.achievementOrg}
+            </span>
+          </figcaption>
+        </figure>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 self-center">
           <p className="text-[14px] font-semibold leading-snug tracking-wide text-[#e6eafa] sm:text-[15px] lg:text-[17px]">
             {SPEAKER.name}
           </p>
