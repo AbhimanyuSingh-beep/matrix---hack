@@ -15,7 +15,7 @@ export const HEADLINE_REWARD = {
   alt: 'Pixel art gold first place trophy',
   stats: [
     { value: '₹10–12L+', label: 'AI Credits Pool' },
-    { value: '06', label: 'Partner Brands' },
+    { value: '07', label: 'Partner Brands' },
     { value: 'TOP 10+', label: 'Rewarded Teams' },
   ],
 };
@@ -64,8 +64,8 @@ export const PODIUM_SHOWCASE = [
     rank: 'RANK_03',
     badgeLabel: '3RD PLACE',
     title: '2ND RUNNER UP',
-    highlight: 'Trophy · Medal · Goodies',
-    perks: 'Bronze trophy, medal, certificates, AI credits, partner vouchers & goodies',
+    highlight: 'Internship · Trophy · Medal · Goodies',
+    perks: 'Internship opportunity, bronze trophy, medal, certificates, AI credits, partner vouchers & goodies',
     extra: 'InterviewBuddy practice credits & partner perks',
     image: thirdPrizeImg,
     alt: 'Pixel art bronze third place trophy',
@@ -204,5 +204,11 @@ export const SPONSORS = [
     name: 'InterviewBuddy',
     perk: 'Winner & runner-up credits, participant coupons & organizer credits',
     accent: '#ec4899',
+  },
+  {
+    id: 'craftora',
+    name: 'Craftora',
+    perk: 'Community Partner',
+    accent: '#38bdf8',
   },
 ];

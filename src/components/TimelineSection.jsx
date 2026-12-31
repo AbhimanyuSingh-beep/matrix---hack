@@ -90,8 +90,10 @@ export default function TimelineSection({ events = SCHEDULE_EVENTS }) {
             exit={{ opacity: 0, y: 16, scale: 0.85 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
-            className="fixed right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-[#5ce1ff]/70 bg-[#0e0b20]/95 text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.3)] transition hover:scale-105 hover:bg-[#5ce1ff]/18 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5ce1ff] sm:right-6"
+            style={{
+              bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))',
+            }}
+            className="fixed right-[max(1rem,env(safe-area-inset-right))] z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-[#5ce1ff]/70 bg-[#0e0b20]/95 text-[#f7f8ff] shadow-[0_0_20px_rgba(92,225,255,0.3)] transition hover:scale-105 hover:bg-[#5ce1ff]/18 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5ce1ff] sm:right-6"
           >
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
           </motion.button>

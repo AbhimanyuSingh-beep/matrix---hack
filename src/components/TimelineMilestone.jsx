@@ -9,6 +9,7 @@ import {
 } from 'motion/react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import FlourishDivider from './FlourishDivider';
+import SpeakerCompanion from './SpeakerCard';
 import {
   EASE_OUT_EXPO,
   SPRING_CARD_REVEAL,
@@ -97,6 +98,7 @@ export default function TimelineMilestone({
   };
 
   const active = isIlluminated || isExpanded;
+  const hasSpeakerCompanion = item.id === 'day1-speaker-theme';
   const isKeyMoment =
     item.id === 'day1-speaker-theme' ||
     item.id === 'day1-drill-begins' ||
@@ -162,6 +164,14 @@ export default function TimelineMilestone({
         animate={{ opacity: active ? 1 : 0.35 }}
         className={`pointer-events-none absolute left-[24px] top-[50px] z-10 h-[2px] w-6 -translate-y-1/2 bg-gradient-to-r ${style.branchFrom} to-transparent md:hidden`}
       />
+      {hasSpeakerCompanion && (
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: active ? 0.8 : 0.35, scaleX: active ? 1 : 0.8 }}
+          transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+          className="pointer-events-none absolute left-1/2 top-[58px] z-10 hidden h-0 w-9 origin-left -translate-y-1/2 border-t border-dashed border-[#4da3ff]/55 md:block"
+        />
+      )}
 
       {/* Alternating dashed terminal card */}
       <div
@@ -353,6 +363,13 @@ export default function TimelineMilestone({
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Linked subtle keynote speaker profile occupying SLOT_01's right side */}
+      {hasSpeakerCompanion && (
+        <div className="relative md:col-start-2 md:pl-2 md:pt-0">
+          <SpeakerCompanion active={active} />
+        </div>
+      )}
     </motion.li>
   );
 }

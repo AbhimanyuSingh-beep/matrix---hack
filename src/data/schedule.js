@@ -22,6 +22,16 @@ export const EVENT_META = {
   speaker: 'Anoushka Arun',
 };
 
+export const SPEAKER = {
+  name: 'Anoushka Arun',
+  role: 'Keynote Speaker',
+  session: 'Speaker Session & Theme Release',
+  dateTime: '23 Jan 2027 · 11:00 AM',
+  venue: 'AB-2 Auditorium 1 & 2',
+  instagram: 'https://www.instagram.com/justt.anoushkaarun/',
+  linkedin: 'https://www.linkedin.com/in/anoushka-arun-b78553280/',
+};
+
 export const SCHEDULE_PHASES = [
   { id: 'all', label: 'ALL', shortLabel: 'All' },
   { id: 'day-1', label: 'DAY 1 · 23 JAN', shortLabel: 'Day 1' },

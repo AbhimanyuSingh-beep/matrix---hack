@@ -74,7 +74,7 @@ const showcaseReveal = {
 /**
  * Showstopper "jo dikhega wo bikega" Prizes Showcase (`$ V1. PRIZES.yml`):
  * 1. Hero trophy pedestal + shimmering ₹10–12 LAKHS+ value bomb + proof counters
- * 2. Infinite marquee strip of all 6 real official sponsor logos
+ * 2. Infinite marquee strip of all 7 real official sponsor logos
  * 3. Elevated 3-tier Champion / Runner-Up / 2nd Runner-Up podium
  * 4. Visual 3×3 Loot Box bento showcasing every reward category
  * 5. Top 10 & All Participants banner callouts
@@ -496,7 +496,7 @@ export default function PrizesSection() {
                 whileInView="visible"
                 viewport={VIEWPORT_MILESTONE}
                 style={{ borderColor: `${sponsor.accent}88` }}
-                className="mmc-card-glass flex w-full flex-col justify-start gap-3 rounded-xl border-2 border-dashed p-5 shadow-[0_12px_30px_rgba(10,8,24,0.68)] transition-transform duration-200 hover:-translate-y-0.5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)]"
+                className="mmc-card-glass flex w-full flex-col justify-start gap-3 rounded-xl border-2 border-dashed p-5 shadow-[0_12px_30px_rgba(10,8,24,0.68)] transition-transform duration-200 hover:-translate-y-0.5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]"
               >
                 <SponsorLogo id={sponsor.id} name={sponsor.name} />
                 <p className="border-t border-dashed border-[#8b94c2]/25 pt-3 text-xs leading-relaxed text-[#c2c8e4]">

@@ -1,3 +1,4 @@
+import craftoraLogo from '../assets/sponsors/craftora-white.png';
 import gfgLogo from '../assets/sponsors/gfg-official.svg';
 import interviewBuddyLogo from '../assets/sponsors/interviewbuddy.svg';
 import mojoAuthLogo from '../assets/sponsors/mojoauth.png';
@@ -68,6 +69,17 @@ export default function SponsorLogo({ id, name }) {
             src={mojoAuthLogo}
             alt={`${name} official logo`}
             className="h-9 w-auto shrink-0 object-contain brightness-0 invert"
+          />
+        </div>
+      );
+
+    case 'craftora':
+      return (
+        <div className="flex h-12 shrink-0 items-center">
+          <img
+            src={craftoraLogo}
+            alt={`${name} official logo`}
+            className="h-7 w-auto shrink-0 object-contain"
           />
         </div>
       );

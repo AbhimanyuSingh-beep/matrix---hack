@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import doomDeskBg from './assets/doom-desk-bg.png';
+import matrixGroup from './assets/matrix-group.jpg';
 import matrixLogo from './assets/matrix-logo.png';
 import CoordinatorsSection from './components/CoordinatorsSection';
 import { EASE_OUT_EXPO, SPRING_TACTILE } from './components/motionPresets';
@@ -50,7 +50,7 @@ export default function App() {
       <div className="flex min-h-[100svh] flex-col bg-[#0a0818] text-[#f7f8ff]">
         {/* Sticky Navigation Bar with live Schedule / Prizes switching */}
         <header className="sticky top-0 z-40 h-16 border-b border-dashed border-[#8b94c2]/22 bg-[#0a0818]/92 backdrop-blur-md">
-          <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-8 lg:px-10">
+          <div className="mx-auto flex h-full max-w-6xl items-center justify-between pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-8 lg:px-10">
             <button
               type="button"
               onClick={() => navigate('schedule')}
@@ -137,45 +137,30 @@ export default function App() {
         {/* Shared Faculty & Student Coordinators contact section */}
         <CoordinatorsSection />
 
-        {/* Shared cinematic pixel Doom-desk footer (replaces old red-mascot camp banner) */}
+        {/* Shared Matrix Club group photo footer */}
         <footer
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-          className="relative overflow-hidden border-t border-dashed border-[#ffae42]/28 bg-[#0a0818]"
+          className="relative overflow-hidden border-t border-dashed border-[#8b94c2]/25 bg-[#0a0818]"
         >
-          <div className="relative h-60 w-full overflow-hidden sm:h-80 lg:h-[420px]">
+          <div className="relative w-full overflow-hidden bg-[#0a0818]">
             <img
-              src={doomDeskBg}
-              alt="Doom Slayer hacking at a retro pixel CRT desk overlooking a sunset valley"
-              className="mmc-pixel-art h-full w-full object-cover object-[50%_54%] opacity-92 contrast-[1.06] saturate-[1.06]"
+              src={matrixGroup}
+              alt="The Matrix Club team group photo at VIT Bhopal University"
+              width="2000"
+              height="454"
+              className="block h-auto w-full object-cover"
             />
-            {/* Seamless twilight purple/indigo blend into page above & credit bar below */}
+            {/* Gentle top/bottom edge fades so faces stay bright & unobstructed */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, #110d24 0%, rgba(17,13,36,0.12) 18%, rgba(10,8,24,0.08) 70%, #0a0818 100%)',
+                  'linear-gradient(180deg, rgba(11,8,27,0.62) 0%, rgba(11,8,27,0) 13%, rgba(10,8,24,0) 86%, rgba(10,8,24,0.82) 100%)',
               }}
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(ellipse 80% 90% at 50% 50%, transparent 45%, rgba(10,8,24,0.58) 100%)',
-              }}
-            />
-            {/* Floating terminal caption badge inside the scene */}
-            <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 sm:bottom-5">
-              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-dashed border-[#ffae42]/65 bg-[#0a0818]/86 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#ffd599] shadow-[0_0_20px_rgba(255,174,66,0.24)] sm:text-[11px]">
-                <span className="text-[#5ce1ff]" aria-hidden="true">
-                  $
-                </span>
-                <span>24 hours &middot; build bold &middot; ship tatva &apos;27</span>
-              </span>
-            </div>
           </div>
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 bg-[#0a0818] px-5 py-5 text-[11px] text-[#8b94c2] sm:flex-row sm:px-8 lg:px-10">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 bg-[#0a0818] py-5 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] text-[11px] text-[#8b94c2] sm:flex-row sm:px-8 lg:px-10">
             <span className="inline-flex items-center gap-2">
               <img
                 src={matrixLogo}
@@ -184,6 +169,12 @@ export default function App() {
                 className="h-5 w-auto shrink-0 object-contain opacity-90"
               />
               <span>The Matrix Club &middot; VIT Bhopal University</span>
+            </span>
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#c2c8e4]">
+              <span className="text-[#5ce1ff]" aria-hidden="true">
+                $
+              </span>{' '}
+              24 hours &middot; build bold &middot; ship tatva &apos;27
             </span>
             <span>Tatva &apos;27 &middot; 24-Hour Hackathon</span>
           </div>
