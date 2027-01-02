@@ -16,7 +16,7 @@ export const HEADLINE_REWARD = {
   stats: [
     { value: '₹10–12L+', label: 'AI Credits Pool' },
     { value: '07', label: 'Partner Brands' },
-    { value: 'TOP 10+', label: 'Rewarded Teams' },
+    { value: 'TOP 30+', label: 'Rewarded Students' },
   ],
 };
 
@@ -48,7 +48,7 @@ export const PODIUM_SHOWCASE = [
     badgeLabel: '★ CHAMPION',
     title: 'GRAND WINNER',
     highlight: 'Internship · Gold Trophy · Top Credits',
-    perks: 'SoAIverse internship for the winning team, gold trophy, medals, certificates, AI credits & exclusive goodies',
+    perks: 'Soaiverse & Media Ltd internship chance (Indore office, AI software for US clients), gold trophy, medals, certificates, AI credits & exclusive goodies',
     extra: 'High-value InterviewBuddy credits, AWS swags, tees & book',
     image: firstPrizeImg,
     alt: 'Pixel art gold first place trophy',
@@ -86,7 +86,7 @@ export const LOOT_SHOWCASE = [
     id: 'internship',
     icon: 'briefcase',
     title: 'Internships',
-    detail: 'Direct winning-team internship pathway powered by SoAIverse.',
+    detail: 'Chance of Indore office internships (AI-based software for US clients) via Soaiverse & Media Ltd.',
     accent: '#5ce1ff',
   },
   {
@@ -168,11 +168,58 @@ export const BONUS_TIERS = [
   },
 ];
 
+export const SOAIVERSE_OPPORTUNITIES = {
+  sponsorName: 'Soaiverse & Media Ltd',
+  eyebrow: 'CAREER & INTERVIEW OPPORTUNITIES',
+  portalLabel: '99interview.com',
+  portalUrl: 'https://99interview.com',
+  items: [
+    {
+      id: 'top-10-mock',
+      num: '01',
+      audience: 'TOP 10 STUDENTS',
+      title: 'Mock Interviews with Real IT Engineers',
+      detail:
+        'Free mock interviews with Real IT engineers on 99interview.com, opening up job opportunities at partner companies.',
+      companies: [
+        'Clecotech International Ltd',
+        'Devsvilla Ltd',
+        'InfoBeans',
+        'Soaiverse & Media Ltd',
+      ],
+      accent: '#5ce1ff',
+      linkPortal: true,
+    },
+    {
+      id: 'top-30-sia',
+      num: '02',
+      audience: 'TOP 30 STUDENTS',
+      title: 'Free Sia AI Interviews',
+      detail:
+        'Free Sia AI interviews on 99interview.com to practice and sharpen technical interview readiness.',
+      companies: [],
+      accent: '#b57cff',
+      linkPortal: true,
+    },
+    {
+      id: 'winning-internships',
+      num: '03',
+      audience: 'WINNING TEAMS',
+      title: 'Indore Office AI Internships',
+      detail:
+        'A chance of internships at the Soaiverse & Media Ltd Indore office, working on AI-based software development for US clients.',
+      companies: [],
+      accent: '#ffd154',
+      linkPortal: false,
+    },
+  ],
+};
+
 export const SPONSORS = [
   {
     id: 'soaiverse',
     name: 'SoAIverse',
-    perk: 'Internship for winning team',
+    perk: 'Indore office internship chance (AI dev for US clients), mock interviews with Real IT engineers (Top 10) & Sia AI interviews (Top 30) on 99interview.com',
     accent: '#5ce1ff',
   },
   {

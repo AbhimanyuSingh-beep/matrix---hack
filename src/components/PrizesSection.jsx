@@ -3,6 +3,7 @@ import {
   Award,
   Briefcase,
   Cpu,
+  ExternalLink,
   Gift,
   KeyRound,
   Shirt,
@@ -15,6 +16,7 @@ import {
   HEADLINE_REWARD,
   LOOT_SHOWCASE,
   PODIUM_SHOWCASE,
+  SOAIVERSE_OPPORTUNITIES,
   SPONSORS,
 } from '../data/prizes';
 import doomPrizes from '../assets/doom-prizes.png';
@@ -470,6 +472,85 @@ export default function PrizesSection() {
             </motion.article>
           ))}
         </div>
+
+        {/* ─── 5.5 SOAIVERSE & MEDIA LTD EXCLUSIVE OPPORTUNITIES ─────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_MILESTONE}
+          transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
+          className="mmc-card-glass mt-12 rounded-2xl border-2 border-dashed border-[#5ce1ff]/65 p-5 shadow-[0_16px_44px_rgba(10,8,24,0.78),0_0_28px_rgba(92,225,255,0.12)] sm:mt-14 sm:p-7"
+        >
+          <div className="mb-6 flex flex-col items-center justify-between gap-3 border-b border-dashed border-[#8b94c2]/28 pb-4 text-center sm:flex-row sm:text-left">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5ce1ff]">
+                $ {SOAIVERSE_OPPORTUNITIES.eyebrow}
+              </span>
+              <h3 className="mt-1 text-base font-extrabold uppercase tracking-wide text-[#f7f8ff] sm:text-lg">
+                Powered by {SOAIVERSE_OPPORTUNITIES.sponsorName}
+              </h3>
+            </div>
+            <div className="shrink-0 scale-90 sm:scale-95">
+              <SponsorLogo id="soaiverse" name="SoAIverse" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+            {SOAIVERSE_OPPORTUNITIES.items.map((item) => (
+              <article
+                key={item.id}
+                style={{ borderColor: `${item.accent}75` }}
+                className="flex flex-col rounded-xl border border-dashed bg-[#0a0818]/65 p-4 sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-2 text-[10px]">
+                  <span
+                    style={{
+                      color: item.accent,
+                      borderColor: `${item.accent}65`,
+                      backgroundColor: `${item.accent}14`,
+                    }}
+                    className="rounded-sm border px-2 py-0.5 font-extrabold tracking-[0.14em]"
+                  >
+                    {item.audience}
+                  </span>
+                  <span className="font-mono text-[#7e8ab8]">{item.num}</span>
+                </div>
+
+                <h4 className="mt-3 text-sm font-extrabold leading-snug text-[#f7f8ff] sm:text-[15px]">
+                  {item.title}
+                </h4>
+                <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-[#d4daf0]">
+                  {item.detail}
+                </p>
+
+                {item.companies.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {item.companies.map((company) => (
+                      <span
+                        key={company}
+                        className="rounded-sm border border-[#5ce1ff]/35 bg-[#5ce1ff]/10 px-2 py-0.5 text-[10px] font-semibold text-[#c9f4ff]"
+                      >
+                        {company}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {item.linkPortal && (
+                  <a
+                    href={SOAIVERSE_OPPORTUNITIES.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex w-fit items-center gap-1 text-[11px] font-bold text-[#9beeff] transition hover:text-[#f7f8ff]"
+                  >
+                    <span>{SOAIVERSE_OPPORTUNITIES.portalLabel}</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </motion.div>
 
         {/* ─── 6. FULL OFFICIAL SPONSORS & PARTNERS SHOWCASE ─────────────────── */}
         <div className="mt-20 sm:mt-24">
